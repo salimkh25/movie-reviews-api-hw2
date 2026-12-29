@@ -1,6 +1,8 @@
 import path from 'path';
 import swaggerJsdoc from 'swagger-jsdoc';
 import { MAX_PAGE } from '../utils/pagination';
+import { ANALYSIS_STATUSES } from '../modules/analysis/analysis.model';
+import { ASPECT_SENTIMENTS, STRATEGIES, mapAspects } from '../modules/analysis/analysis.types';
 import { GENRES } from '../modules/movies/genres';
 import { MOVIE_SORTS } from '../modules/movies/movies.schemas';
 
@@ -253,8 +255,48 @@ const definition = {
           },
           rating: { type: 'integer' },
           text: { type: 'string' },
+          analysis: { $ref: '#/components/schemas/ReviewAnalysis' },
           createdAt: { type: 'string', format: 'date-time' },
           updatedAt: { type: 'string', format: 'date-time' },
+        },
+      },
+      AspectResult: {
+        type: 'object',
+        properties: {
+          sentiment: { type: 'string', enum: [...ASPECT_SENTIMENTS] },
+          quote: {
+            type: 'string',
+            nullable: true,
+            description: 'Copied from the review; null when the aspect is not mentioned',
+            example: 'The acting was superb',
+          },
+        },
+      },
+      ReviewAnalysis: {
+        type: 'object',
+        description:
+          'Made in the background after the review is saved. While the status is pending or failed, every other field is null.',
+        properties: {
+          status: { type: 'string', enum: [...ANALYSIS_STATUSES] },
+          aspects: {
+            type: 'object',
+            nullable: true,
+            properties: mapAspects(() => ({ $ref: '#/components/schemas/AspectResult' })),
+          },
+          spoiler: {
+            type: 'object',
+            nullable: true,
+            properties: { isSpoiler: { type: 'boolean' }, reason: { type: 'string' } },
+          },
+          ratingMismatch: {
+            type: 'object',
+            nullable: true,
+            description: 'Whether the rating contradicts the text; calculated in code from both',
+            properties: { isMismatch: { type: 'boolean' }, reason: { type: 'string', nullable: true } },
+          },
+          strategy: { type: 'string', nullable: true, enum: [...STRATEGIES] },
+          model: { type: 'string', nullable: true, description: 'null when no model was used', example: 'gemma4:12b' },
+          analyzedAt: { type: 'string', format: 'date-time', nullable: true },
         },
       },
       PaginatedMovies: paginated('Movie'),

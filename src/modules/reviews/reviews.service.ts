@@ -5,6 +5,7 @@ import { toPaginated, type Paginated, type Pagination } from '../../utils/pagina
 import { canModify } from '../../utils/permissions';
 // Import the Movie model, not movies.service, so the two services never import each other.
 import { Movie } from '../movies/movie.model';
+import { ratingMismatch } from '../analysis/ratingMismatch';
 import { Review, toReviewDTO, type ReviewDoc, type ReviewDTO } from './review.model';
 import type { CreateReviewInput, UpdateReviewInput } from './reviews.schemas';
 
@@ -84,11 +85,23 @@ export async function getReviewById(id: string): Promise<ReviewDTO> {
   return present(await findReviewOr404(id));
 }
 
+/** Drops the current analysis, if any, and puts the review back in the queue. */
+function queueAnalysis(doc: ReviewDoc): void {
+  doc.set('analysis', { status: 'pending', revision: doc.analysis.revision + 1 });
+}
+
 /** Only the author may edit: an admin can remove a review but must not put words in someone's mouth. */
 export async function updateReview(id: string, patch: UpdateReviewInput, actor: AuthUser): Promise<ReviewDTO> {
   const doc = await findReviewOr404(id);
   if (String(doc.user) !== actor.id) throw forbidden('Only the author can edit this review');
   doc.set(patch);
+  const { status, result } = doc.analysis;
+  if (doc.isModified('text') || (doc.isModified('rating') && status !== 'done')) {
+    queueAnalysis(doc);
+  } else if (doc.isModified('rating') && result) {
+    // The text means what it meant before, so the model isn't needed: only the comparison changes.
+    doc.set('analysis.ratingMismatch', ratingMismatch(doc.rating, result.overallSentiment));
+  }
   await doc.save();
   if (patch.rating !== undefined) await recalculateMovieRating(String(doc.movie));
   return present(doc);
