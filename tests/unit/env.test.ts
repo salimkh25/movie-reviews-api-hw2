@@ -42,6 +42,24 @@ describe('parseEnv', () => {
     expect(() => parseEnv({ ...valid, JWT_EXPIRES_IN: value })).toThrow(/JWT_EXPIRES_IN/);
   });
 
+  it('analyzes with rules by default, so a fresh clone works without Ollama', () => {
+    expect(parseEnv(valid)).toMatchObject({
+      ANALYSIS_STRATEGY: 'rules',
+      OLLAMA_URL: 'http://127.0.0.1:11434',
+      OLLAMA_MODEL: 'gemma4:12b',
+      LLM_TIMEOUT_MS: 120000,
+    });
+  });
+
+  it.each([
+    ['ANALYSIS_STRATEGY', 'magic'],
+    ['OLLAMA_URL', 'not a url'],
+    ['OLLAMA_MODEL', ''],
+    ['LLM_TIMEOUT_MS', '0'],
+  ])('rejects %s=%p', (name, value) => {
+    expect(() => parseEnv({ ...valid, [name]: value })).toThrow(new RegExp(name));
+  });
+
   it('names every missing variable', () => {
     expect(() => parseEnv({})).toThrow(/MONGODB_URI.*JWT_SECRET|JWT_SECRET.*MONGODB_URI/);
   });
