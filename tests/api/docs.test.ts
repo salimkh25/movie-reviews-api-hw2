@@ -21,6 +21,7 @@ const EXPECTED_PATHS = [
   '/api/movies/{id}',
   '/api/movies/{movieId}/reviews',
   '/api/reviews/{id}',
+  '/api/reviews/{id}/analysis',
 ];
 
 const PUBLIC_WRITES = ['/api/auth/register', '/api/auth/login'];
