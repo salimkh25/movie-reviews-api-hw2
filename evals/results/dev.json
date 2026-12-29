@@ -1,0 +1,704 @@
+{
+  "rules": {
+    "strategy": "rules",
+    "model": null,
+    "runs": 1,
+    "metrics": {
+      "validRate": 1,
+      "aspectAccuracy": 0.71,
+      "aspectMacroF1": 0.30501460564751703,
+      "quoteGroundedRate": 1,
+      "spoilerPrecision": 0,
+      "spoilerRecall": 0,
+      "spoilerF1": 0,
+      "mismatchF1": 0.4,
+      "overallAccuracy": 0.35,
+      "stability": 1,
+      "latencyP50Ms": 0,
+      "latencyP95Ms": 1,
+      "meanTokens": 0
+    },
+    "answers": [
+      {
+        "caseId": "dev-01",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "positive",
+              "quote": "Tense, well acted and beautifully shot."
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "No phrase that usually introduces a plot reveal was found."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-02",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "No phrase that usually introduces a plot reveal was found."
+          },
+          "overallSentiment": "neutral"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-03",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "No phrase that usually introduces a plot reveal was found."
+          },
+          "overallSentiment": "neutral"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-04",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "No phrase that usually introduces a plot reveal was found."
+          },
+          "overallSentiment": "negative"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-05",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "No phrase that usually introduces a plot reveal was found."
+          },
+          "overallSentiment": "neutral"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-06",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "No phrase that usually introduces a plot reveal was found."
+          },
+          "overallSentiment": "neutral"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-07",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "No phrase that usually introduces a plot reveal was found."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-08",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "positive",
+              "quote": "Clever writing."
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "No phrase that usually introduces a plot reveal was found."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-09",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "No phrase that usually introduces a plot reveal was found."
+          },
+          "overallSentiment": "neutral"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-10",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "positive",
+              "quote": "It's a gentle, touching story."
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "No phrase that usually introduces a plot reveal was found."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-11",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "No phrase that usually introduces a plot reveal was found."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-12",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "positive",
+              "quote": "The plot is never dull, and I have no complaints about the camera work."
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "positive",
+              "quote": "The plot is never dull, and I have no complaints about the camera work."
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "No phrase that usually introduces a plot reveal was found."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-13",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "No phrase that usually introduces a plot reveal was found."
+          },
+          "overallSentiment": "neutral"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-14",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "No phrase that usually introduces a plot reveal was found."
+          },
+          "overallSentiment": "neutral"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-15",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "No phrase that usually introduces a plot reveal was found."
+          },
+          "overallSentiment": "neutral"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-16",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "No phrase that usually introduces a plot reveal was found."
+          },
+          "overallSentiment": "neutral"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-17",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "No phrase that usually introduces a plot reveal was found."
+          },
+          "overallSentiment": "neutral"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-18",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "positive",
+              "quote": "The directing is bold in places and sloppy in others, and the acting is just as uneven: a superb mother, an unbearable son."
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "positive",
+              "quote": "The directing is bold in places and sloppy in others, and the acting is just as uneven: a superb mother, an unbearable son."
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "No phrase that usually introduces a plot reveal was found."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-19",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "positive",
+              "quote": "Some of the songs are great, some are filler."
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "No phrase that usually introduces a plot reveal was found."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-20",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "No phrase that usually introduces a plot reveal was found."
+          },
+          "overallSentiment": "negative"
+        },
+        "errorCode": null,
+        "stable": true
+      }
+    ]
+  }
+}
