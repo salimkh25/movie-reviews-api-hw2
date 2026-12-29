@@ -1,0 +1,81 @@
+import { LLMError, type ChatMessage, type LLMClient, type LLMResponse } from './LLMClient';
+
+export interface OllamaOptions {
+  baseUrl: string;
+  model: string;
+  timeoutMs: number;
+}
+
+interface OllamaReply {
+  message?: { content?: string };
+  done_reason?: string;
+  prompt_eval_count?: number;
+  eval_count?: number;
+  error?: string;
+}
+
+const OPTIONS = {
+  temperature: 0,
+  seed: 42,
+  // Ollama silently drops the start of a longer prompt (our instructions), so the size is set explicitly.
+  // The longest review (2000 characters) plus the few-shot prompt fits well inside.
+  num_ctx: 8192,
+  num_predict: 1024,
+};
+
+export class OllamaClient implements LLMClient {
+  readonly model: string;
+
+  constructor(private readonly options: OllamaOptions) {
+    this.model = options.model;
+  }
+
+  async chat(messages: ChatMessage[], jsonSchema: Record<string, unknown>): Promise<LLMResponse> {
+    const { status, body } = await this.post({
+      model: this.model,
+      messages,
+      format: jsonSchema,
+      stream: false,
+      think: false,
+      keep_alive: '10m',
+      options: OPTIONS,
+    });
+
+    let reply: OllamaReply | null;
+    try {
+      reply = JSON.parse(body) as OllamaReply | null;
+    } catch {
+      reply = null;
+    }
+    if (status !== 200) throw new LLMError('UNAVAILABLE', `Ollama answered ${status}: ${reply?.error ?? body}`);
+    if (typeof reply?.message?.content !== 'string') {
+      throw new LLMError('INVALID_RESPONSE', 'Ollama sent a reply without a message');
+    }
+    if (reply.done_reason === 'length') {
+      throw new LLMError('INVALID_RESPONSE', 'The answer was cut off by the token limit');
+    }
+    return {
+      content: reply.message.content,
+      promptTokens: reply.prompt_eval_count ?? 0,
+      outputTokens: reply.eval_count ?? 0,
+    };
+  }
+
+  private async post(payload: unknown): Promise<{ status: number; body: string }> {
+    const { baseUrl, timeoutMs } = this.options;
+    try {
+      const res = await fetch(new URL('/api/chat', baseUrl), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+      return { status: res.status, body: await res.text() };
+    } catch (err) {
+      if ((err as Error).name === 'TimeoutError') {
+        throw new LLMError('TIMEOUT', `Ollama did not answer within ${timeoutMs} ms`);
+      }
+      throw new LLMError('UNAVAILABLE', `Ollama can't be reached at ${baseUrl}`);
+    }
+  }
+}

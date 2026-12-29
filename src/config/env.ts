@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import { z } from 'zod';
+import { STRATEGIES } from '../modules/analysis/analysis.types';
 
 // Formats accepted for the token lifetime: seconds ("3600") or a number with a unit ("1h", "7d", "2 days").
 const DURATION = /^\d+(\s*(ms|s|m|h|d|w|y|seconds?|minutes?|hours?|days?|weeks?|years?))?$/i;
@@ -28,6 +29,12 @@ const envSchema = z.object({
   AUTH_RATE_LIMIT: z.coerce.number().int().positive().default(20),
   /** "*" or a comma-separated list of allowed browser origins. */
   CORS_ORIGIN: z.string().default('*'),
+  /** How reviews are analyzed: rules (no model) or one of the LLM prompts. */
+  ANALYSIS_STRATEGY: z.enum(STRATEGIES).default('rules'),
+  OLLAMA_URL: z.string().url().default('http://127.0.0.1:11434'),
+  OLLAMA_MODEL: z.string().min(1).default('gemma4:12b'),
+  /** Generous, because the first call after a pause also loads the model into memory. */
+  LLM_TIMEOUT_MS: z.coerce.number().int().positive().default(120_000),
   ADMIN_USERNAME: z.string().optional(),
   ADMIN_EMAIL: z.string().optional(),
   ADMIN_PASSWORD: z.string().optional(),
