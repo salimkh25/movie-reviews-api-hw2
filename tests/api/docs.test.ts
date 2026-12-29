@@ -1,5 +1,6 @@
 import request from 'supertest';
 import { createApp } from '../../src/app';
+import { ASPECTS, ASPECT_SENTIMENTS, STRATEGIES } from '../../src/modules/analysis/analysis.types';
 import { GENRES } from '../../src/modules/movies/genres';
 import { MOVIE_SORTS } from '../../src/modules/movies/movies.schemas';
 
@@ -118,5 +119,15 @@ describe('Swagger documentation', () => {
     expect(schemas.Movie.properties.genres.items).toEqual({ $ref: '#/components/schemas/Genre' });
     expect(body.paths['/api/health'].get.responses['503']).toBeDefined();
     expect(body.paths['/api/auth/me'].patch.responses['429']).toBeDefined();
+  });
+
+  it('documents the review analysis with the values the code uses', async () => {
+    const { body } = await request(app).get('/api-docs.json');
+    const { Review, ReviewAnalysis, AspectResult } = body.components.schemas;
+    expect(Review.properties.analysis).toEqual({ $ref: '#/components/schemas/ReviewAnalysis' });
+    expect(ReviewAnalysis.properties.status.enum).toEqual(['pending', 'done', 'failed']);
+    expect(ReviewAnalysis.properties.strategy.enum).toEqual([...STRATEGIES]);
+    expect(Object.keys(ReviewAnalysis.properties.aspects.properties)).toEqual([...ASPECTS]);
+    expect(AspectResult.properties.sentiment.enum).toEqual([...ASPECT_SENTIMENTS]);
   });
 });

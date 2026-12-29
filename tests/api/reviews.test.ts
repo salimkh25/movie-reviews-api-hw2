@@ -31,6 +31,7 @@ describe('POST /api/movies/:movieId/reviews', () => {
       text: 'Loved it.',
       movie: movie.id,
       user: { id: reviewer.user.id, username: reviewer.user.username },
+      analysis: { status: 'pending', aspects: null },
     });
 
     const details = await request(app).get(`/api/movies/${movie.id}`);
@@ -45,7 +46,7 @@ describe('POST /api/movies/:movieId/reviews', () => {
     expect(res.status).toBe(409);
   });
 
-  it.each([['user'], ['movie']])('rejects a body that sets %s', async (field) => {
+  it.each([['user'], ['movie'], ['analysis']])('rejects a body that sets %s', async (field) => {
     const { movie, owner } = await movieByOwner();
     const reviewer = await createUser();
     const res = await request(app)
