@@ -131,4 +131,13 @@ describe('Swagger documentation', () => {
     expect(Object.keys(ReviewAnalysis.properties.aspects.properties)).toEqual([...ASPECTS]);
     expect(AspectResult.properties.sentiment.enum).toEqual([...ASPECT_SENTIMENTS]);
   });
+
+  it('documents the aspect summary of the movie details', async () => {
+    const { body } = await request(app).get('/api-docs.json');
+    const { schema } = body.paths['/api/movies/{id}'].get.responses['200'].content['application/json'];
+    expect(schema).toEqual({ $ref: '#/components/schemas/MovieDetails' });
+    const { AnalysisSummary, MovieDetails } = body.components.schemas;
+    expect(JSON.stringify(MovieDetails)).toContain('#/components/schemas/AnalysisSummary');
+    expect(Object.keys(AnalysisSummary.properties.aspects.properties)).toEqual([...ASPECTS]);
+  });
 });

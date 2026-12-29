@@ -171,3 +171,12 @@ it('returns 400, not 500, for an absurdly large page', async () => {
   expect(res.status).toBe(400);
   expect(res.body.error.code).toBe('VALIDATION_ERROR');
 });
+
+it('shows the aspect summary in the movie details but not in the list', async () => {
+  const { actor } = await createUser();
+  const movie = await seedMovie(actor);
+  const details = await request(app).get(`/api/movies/${movie.id}`);
+  expect(details.body.analysisSummary).toMatchObject({ totalReviews: 0, analyzedReviews: 0 });
+  const list = await request(app).get('/api/movies');
+  expect(list.body.data[0]).not.toHaveProperty('analysisSummary');
+});
