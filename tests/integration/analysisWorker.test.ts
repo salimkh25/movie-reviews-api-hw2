@@ -78,15 +78,18 @@ describe('processNext', () => {
   it.each([
     ['text', { text: 'The acting was awful.' }],
     ['rating', { rating: 1 }],
-  ])('discards the result if the %s was edited meanwhile, and analyzes again', async (_name, patch) => {
-    const { actor, review } = await pendingReview();
-    expect(await processNext(fakeAnalyzer(() => updateReview(review.id, patch, actor)))).toBe('stale');
-    expect((await getReviewById(review.id)).analysis.status).toBe('pending');
+  ] as [string, { text?: string; rating?: number }][])(
+    'discards the result if the %s was edited meanwhile, and analyzes again',
+    async (_name, patch) => {
+      const { actor, review } = await pendingReview();
+      expect(await processNext(fakeAnalyzer(() => updateReview(review.id, patch, actor)))).toBe('stale');
+      expect((await getReviewById(review.id)).analysis.status).toBe('pending');
 
-    const analyzer = fakeAnalyzer();
-    expect(await processNext(analyzer)).toBe('done');
-    expect(analyzer.texts).toEqual([patch.text ?? review.text]);
-  });
+      const analyzer = fakeAnalyzer();
+      expect(await processNext(analyzer)).toBe('done');
+      expect(analyzer.texts).toEqual([patch.text ?? review.text]);
+    },
+  );
 
   it('copes with a review deleted meanwhile', async () => {
     const { actor, review } = await pendingReview();
@@ -198,7 +201,9 @@ describe('startAnalysisWorker', () => {
   it('saves a review at once even if the model never answers', async () => {
     let release = () => {};
     const { movie } = await pendingReview();
-    stop = startAnalysisWorker(fakeAnalyzer(() => new Promise<void>((resolve) => (release = resolve))));
+    const analyzer = fakeAnalyzer(() => new Promise<void>((resolve) => (release = resolve)));
+    const stopWorker = startAnalysisWorker(analyzer);
+    await waitFor(async () => analyzer.texts.length === 1);
     const { token } = await createUser();
     const res = await request(createApp())
       .post(`/api/movies/${movie.id}/reviews`)
@@ -206,7 +211,7 @@ describe('startAnalysisWorker', () => {
       .send({ rating: 7, text: 'Saved.' });
     expect(res.status).toBe(201);
     expect(res.body.analysis.status).toBe('pending');
-    const stopped = stop();
+    const stopped = stopWorker();
     release();
     await stopped;
   });

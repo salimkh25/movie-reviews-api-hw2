@@ -5,6 +5,7 @@ import { toPaginated, type Paginated, type Pagination } from '../../utils/pagina
 import { canModify } from '../../utils/permissions';
 // Import the Movie model, not movies.service, so the two services never import each other.
 import { Movie } from '../movies/movie.model';
+import { wakeAnalysisWorker } from '../analysis/analysis.worker';
 import { ratingMismatch } from '../analysis/ratingMismatch';
 import { Review, toReviewDTO, type ReviewDoc, type ReviewDTO } from './review.model';
 import type { CreateReviewInput, UpdateReviewInput } from './reviews.schemas';
@@ -49,6 +50,7 @@ export async function createReview(movieId: string, input: CreateReviewInput, ac
     if ((err as { code?: number })?.code === 11000) throw conflict('You have already reviewed this movie');
     throw err;
   }
+  wakeAnalysisWorker();
   await recalculateMovieRating(movieId);
   return present(doc);
 }
@@ -103,7 +105,17 @@ export async function updateReview(id: string, patch: UpdateReviewInput, actor: 
     doc.set('analysis.ratingMismatch', ratingMismatch(doc.rating, result.overallSentiment));
   }
   await doc.save();
+  wakeAnalysisWorker();
   if (patch.rating !== undefined) await recalculateMovieRating(String(doc.movie));
+  return present(doc);
+}
+
+/** For an admin: try a failed analysis again, or redo one after the strategy was changed. */
+export async function requeueAnalysis(id: string): Promise<ReviewDTO> {
+  const doc = await findReviewOr404(id);
+  queueAnalysis(doc);
+  await doc.save({ timestamps: false });
+  wakeAnalysisWorker();
   return present(doc);
 }
 

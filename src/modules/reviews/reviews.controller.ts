@@ -17,6 +17,10 @@ export async function update(req: Request, res: Response): Promise<void> {
   res.json(await reviewsService.updateReview(req.valid.params.id, req.body, req.user!));
 }
 
+export async function requeueAnalysis(req: Request, res: Response): Promise<void> {
+  res.status(202).json(await reviewsService.requeueAnalysis(req.valid.params.id));
+}
+
 export async function remove(req: Request, res: Response): Promise<void> {
   await reviewsService.deleteReview(req.valid.params.id, req.user!);
   res.status(204).end();

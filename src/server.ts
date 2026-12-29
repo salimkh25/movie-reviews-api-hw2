@@ -1,6 +1,9 @@
 import { env } from './config/env';
 import { connectDb, disconnectDb } from './config/db';
 import { createApp } from './app';
+import { OllamaClient } from './llm/OllamaClient';
+import { backfillAnalysis, startAnalysisWorker } from './modules/analysis/analysis.worker';
+import { createAnalyzer } from './modules/analysis/createAnalyzer';
 import { Movie } from './modules/movies/movie.model';
 import { Review } from './modules/reviews/review.model';
 import { User } from './modules/users/user.model';
@@ -9,9 +12,14 @@ async function main(): Promise<void> {
   await connectDb(env.MONGODB_URI);
   // Wait for the unique indexes: until they exist, duplicates could slip in. A failed index stops the startup.
   await Promise.all([User.init(), Movie.init(), Review.init()]);
+  await backfillAnalysis();
+  const llm = new OllamaClient({ baseUrl: env.OLLAMA_URL, model: env.OLLAMA_MODEL, timeoutMs: env.LLM_TIMEOUT_MS });
+  const stopWorker = startAnalysisWorker(createAnalyzer(env.ANALYSIS_STRATEGY, llm));
+
   const server = createApp().listen(env.PORT, () => {
     console.log(`Movie Reviews API listening on http://localhost:${env.PORT}`);
     console.log(`Swagger UI: http://localhost:${env.PORT}/api-docs`);
+    console.log(`Review analysis: ${env.ANALYSIS_STRATEGY}`);
   });
 
   // Graceful shutdown: stop accepting connections, let in-flight requests finish, then close MongoDB.
@@ -21,8 +29,11 @@ async function main(): Promise<void> {
     shuttingDown = true;
     console.log(`${signal} received, shutting down...`);
     const force = setTimeout(() => process.exit(1), 10_000).unref();
+    const workerStopped = stopWorker();
     server.close(async () => {
       try {
+        // A review that is cut off by the 10-second limit stays pending and is analyzed after the restart.
+        await workerStopped;
         await disconnectDb();
         clearTimeout(force);
         process.exit(0);
