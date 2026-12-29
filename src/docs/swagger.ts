@@ -230,6 +230,37 @@ const definition = {
           updatedAt: { type: 'string', format: 'date-time' },
         },
       },
+      AnalysisSummary: {
+        type: 'object',
+        description:
+          'What the analyzed reviews say. Reviews that were not analyzed yet are counted only in totalReviews.',
+        properties: {
+          totalReviews: { type: 'integer', example: 18 },
+          analyzedReviews: { type: 'integer', example: 17 },
+          spoilerReviews: { type: 'integer', example: 2 },
+          mismatchedReviews: { type: 'integer', example: 1 },
+          aspects: {
+            type: 'object',
+            properties: mapAspects(() => ({ $ref: '#/components/schemas/AspectCounts' })),
+          },
+        },
+      },
+      AspectCounts: {
+        type: 'object',
+        properties: {
+          positive: { type: 'integer', example: 14 },
+          negative: { type: 'integer', example: 3 },
+          mixed: { type: 'integer', example: 0 },
+          notMentioned: { type: 'integer', example: 0 },
+          text: { type: 'string', example: 'Acting: 14 positive, 3 negative' },
+        },
+      },
+      MovieDetails: {
+        allOf: [
+          { $ref: '#/components/schemas/Movie' },
+          { type: 'object', properties: { analysisSummary: { $ref: '#/components/schemas/AnalysisSummary' } } },
+        ],
+      },
       ReviewInput: {
         type: 'object',
         required: ['rating', 'text'],

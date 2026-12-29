@@ -54,14 +54,14 @@ export const movieRouter = Router();
  * /api/movies/{id}:
  *   get:
  *     tags: [Movies]
- *     summary: Movie details, including reviewCount and averageRating (public)
+ *     summary: Movie details, including the rating and what reviewers say about each aspect (public)
  *     parameters: [{ $ref: '#/components/parameters/IdPath' }]
  *     responses:
  *       200:
  *         description: OK
  *         content:
  *           application/json:
- *             schema: { $ref: '#/components/schemas/Movie' }
+ *             schema: { $ref: '#/components/schemas/MovieDetails' }
  *       400: { $ref: '#/components/responses/ValidationError' }
  *       404: { $ref: '#/components/responses/NotFound' }
  *   patch:
