@@ -73,12 +73,21 @@ describe('OllamaClient', () => {
 
   it.each([
     [404, 'model "test-model" not found'],
+    [429, 'too many requests'],
     [500, 'out of memory'],
   ])('reports HTTP %i as UNAVAILABLE, with the reason Ollama gave', async (status, error) => {
     const client = await fakeOllama(reply(status, { error }));
     await expect(client.chat(MESSAGES, SCHEMA)).rejects.toMatchObject({
       code: 'UNAVAILABLE',
       message: expect.stringContaining(error),
+    });
+  });
+
+  it.each([400, 413, 422])('reports HTTP %i as REJECTED, because the same request would fail again', async (status) => {
+    const client = await fakeOllama(reply(status, { error: 'invalid format' }));
+    await expect(client.chat(MESSAGES, SCHEMA)).rejects.toMatchObject({
+      code: 'REJECTED',
+      message: expect.stringContaining('invalid format'),
     });
   });
 

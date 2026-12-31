@@ -31,12 +31,19 @@ describe('groundQuote', () => {
     ['המשחק מצוין, העלילה חלשה', 'המשחק מצוין', 'המשחק מצוין'],
     ['Loved it (really)!', '(really)', '(really)'],
     ['Great acting.', '  Great acting ', 'Great acting'],
+    // Hebrew writes "and" as a letter attached to the next word
+    ['משחק חלש והמוזיקה מרגשת', 'המוזיקה מרגשת', 'המוזיקה מרגשת'],
+    ['In fact, the act drags', 'act', 'act'],
   ])('finds the quote in %j', (text, quote, expected) => {
     expect(groundQuote(text, quote)).toBe(expected);
   });
 
   it.each(['', '  ', ':  ', '...', 'superb performances'])('rejects %j', (quote) => {
     expect(groundQuote('The acting was superb...', quote)).toBeNull();
+  });
+
+  it.each(['act', 'plot was bor'])('rejects %j when it is only a part of a word', (quote) => {
+    expect(groundQuote('In fact, the plot was boring.', quote)).toBeNull();
   });
 });
 

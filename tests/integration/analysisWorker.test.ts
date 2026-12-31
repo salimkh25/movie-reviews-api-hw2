@@ -138,6 +138,7 @@ describe('processNext', () => {
 
   it.each([
     [new LLMError('INVALID_RESPONSE', 'nonsense'), 'INVALID_RESPONSE'],
+    [new LLMError('REJECTED', 'invalid format'), 'REJECTED'],
     [new Error('bug'), 'INTERNAL'],
   ])('marks a review that fails with "%s" and moves on to the next', async (error, errorCode) => {
     const { review: bad } = await pendingReview(5, 'bad');

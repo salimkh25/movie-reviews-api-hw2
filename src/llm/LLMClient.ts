@@ -1,4 +1,4 @@
-export type LLMErrorCode = 'UNAVAILABLE' | 'TIMEOUT' | 'INVALID_RESPONSE';
+export type LLMErrorCode = 'UNAVAILABLE' | 'REJECTED' | 'TIMEOUT' | 'INVALID_RESPONSE';
 
 export class LLMError extends Error {
   constructor(

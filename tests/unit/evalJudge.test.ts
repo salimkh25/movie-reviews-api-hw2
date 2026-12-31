@@ -67,8 +67,10 @@ describe('judgeAll', () => {
   );
 
   it('stops when the judge is not running', async () => {
-    const llm = stubLlm(new LLMError('UNAVAILABLE', 'down'));
-    await expect(judgeAll(llm, [claim('a', 'basic')])).rejects.toMatchObject({ code: 'UNAVAILABLE' });
+    for (const code of ['UNAVAILABLE', 'REJECTED'] as const) {
+      const llm = stubLlm(new LLMError(code, 'down'));
+      await expect(judgeAll(llm, [claim('a', 'basic')])).rejects.toMatchObject({ code });
+    }
   });
 });
 
