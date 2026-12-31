@@ -58,10 +58,13 @@ describe('judgeItem', () => {
 });
 
 describe('judgeAll', () => {
-  it.each(['not json', '{"pass":"yes"}', '{"pass":true}'])('marks %s as not judged instead of passed', async (reply) => {
-    const [verdict] = await judgeAll(stubLlm(reply), [claim('a', 'basic')]);
-    expect(verdict).toMatchObject({ id: 'a', pass: null });
-  });
+  it.each(['not json', '{"pass":"yes"}', '{"pass":true}'])(
+    'marks %s as not judged instead of passed',
+    async (reply) => {
+      const [verdict] = await judgeAll(stubLlm(reply), [claim('a', 'basic')]);
+      expect(verdict).toMatchObject({ id: 'a', pass: null });
+    },
+  );
 
   it('stops when the judge is not running', async () => {
     const llm = stubLlm(new LLMError('UNAVAILABLE', 'down'));
