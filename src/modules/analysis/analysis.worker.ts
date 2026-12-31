@@ -55,6 +55,7 @@ async function saveIfUnchanged(review: ReviewDoc, update: Partial<StoredAnalysis
   const { matchedCount } = await Review.updateOne(
     {
       _id: review._id,
+      text: review.text,
       rating: review.rating,
       'analysis.status': 'pending',
       'analysis.revision': review.analysis.revision,
