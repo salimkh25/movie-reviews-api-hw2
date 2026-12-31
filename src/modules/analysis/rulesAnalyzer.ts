@@ -11,31 +11,70 @@ import {
  * English only, and blind to sarcasm and paraphrase.
  */
 const KEYWORDS: Record<Aspect, string[]> = {
-  acting: ['acting', 'actor', 'actors', 'actress', 'cast', 'performance', 'performances', 'performed', 'plays'],
-  plot: ['plot', 'story', 'storyline', 'script', 'screenplay', 'writing', 'ending', 'twist', 'twists', 'narrative'],
-  directing: ['directing', 'direction', 'director', 'directed', 'pacing'],
-  cinematography: ['cinematography', 'camera', 'camerawork', 'visuals', 'visually', 'shots', 'shot', 'photography'],
+  acting: [
+    'acting',
+    'acted',
+    'act',
+    'actor',
+    'actors',
+    'actress',
+    'cast',
+    'performance',
+    'performances',
+    'performed',
+    'played',
+    'plays',
+  ],
+  plot: [
+    'plot',
+    'story',
+    'storyline',
+    'script',
+    'screenplay',
+    'writing',
+    'ending',
+    'twist',
+    'twists',
+    'narrative',
+    'dialogue',
+    'pace',
+    'pacing',
+  ],
+  directing: ['directing', 'direction', 'director', 'directed'],
+  cinematography: [
+    'cinematography',
+    'camera',
+    'camerawork',
+    'visuals',
+    'visually',
+    'shots',
+    'shot',
+    'photography',
+    'image',
+    'images',
+    'lighting',
+  ],
   music: ['music', 'score', 'soundtrack', 'songs', 'song'],
 };
 
 const POSITIVE = new Set(
-  `amazing beautiful beautifully best brilliant brilliantly captivating charming clever compelling convincing
+  `adorable amazing beautiful beautifully best bold brilliant brilliantly captivating catchy charming clever compelling convincing
   delightful enjoyable enjoyed excellent excellently exceptional fantastic fine flawless fun good gorgeous great
   gripping haunting impressive incredible love loved lovely magnificent masterful memorable moving outstanding
   perfect perfectly powerful recommend remarkable smart solid stellar strong stunning superb terrific touching
-  unforgettable wonderful wonderfully`.split(/\s+/),
+  unforgettable warm well wit wonderful wonderfully worth wow`.split(/\s+/),
 );
 const NEGATIVE = new Set(
-  `annoying awful bad badly bland boring clumsy confusing disappointed disappointing dreadful dull flat forced
-  forgettable generic hate hated horrible incoherent lazy lifeless mediocre mess messy overlong pointless poor poorly
-  predictable ridiculous shallow silly slow stiff stupid terrible terribly tedious ugly unconvincing uninspired
+  `annoying awful bad badly bland boring cheated clumsy confusing disappointed disappointing dreadful dull filler flat forced
+  forgettable generic hate hated holes horrible incoherent lazy lifeless mediocre mess messy murky overlong painful pointless poor poorly
+  predictable ridiculous shallow silly sloppy slow stiff stupid terrible terribly tedious ugly unbearable unconvincing uneven uninspired
   unwatchable waste wasted weak wooden worse worst`.split(/\s+/),
 );
 const NEGATORS = new Set(['not', 'never', 'no', "isn't", "wasn't", "aren't", "weren't", "didn't", "doesn't", "don't"]);
 const NEGATION_REACH = 3; // "not a very good" still negates "good"
 
 const SPOILER =
-  /\b(turns out|dies|is killed|gets killed|the killer is|in the end|at the end|twist is|was dead all along)\b/i;
+  /\b(turns out|dies|is killed|gets killed|the killer is|in the end|at the end|twist is|was dead all along|last scene|credits roll|final scene)\b/i;
 
 /** Sentences, also split at "but", which usually separates praise from criticism. */
 function splitClauses(text: string): string[] {
