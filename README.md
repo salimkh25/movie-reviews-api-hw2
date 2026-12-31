@@ -38,7 +38,7 @@ Demo users created by `seed:sample`: `admin_demo@example.com` (admin), `alice@ex
 
 ### Review analysis with a local model
 
-`.env.example` selects `ANALYSIS_STRATEGY=basic`, the version I chose in the [comparison report](docs/comparison-report.md). It needs [Ollama](https://ollama.com):
+`.env.example` selects `ANALYSIS_STRATEGY=basic`, the version I chose in the [comparison report](docs/comparison-report.pdf). It needs [Ollama](https://ollama.com):
 
 ```bash
 ollama pull gemma4:12b        # about 8 GB; analyzes the reviews
@@ -166,7 +166,7 @@ No test needs a real model: a stub implements `LLMClient`, and the Ollama client
 
 ### Evaluating the analyzers
 
-Tests check that the code works; evals check how good the answers are. The dataset has 20 reviews for improving the prompts (`dev`) and 40 for the final measurement (`test`), with labels checked by hand ([labelling guide](evals/LABELING.md)). The results are in the [comparison report](docs/comparison-report.md).
+Tests check that the code works; evals check how good the answers are. The dataset has 20 reviews for improving the prompts (`dev`) and 40 for the final measurement (`test`), with labels checked by hand ([labelling guide](evals/LABELING.md)). The results are in the [comparison report](docs/comparison-report.pdf).
 
 ```bash
 npm run eval -- --split dev --limit 5 --runs 1        # quick look, about a minute
