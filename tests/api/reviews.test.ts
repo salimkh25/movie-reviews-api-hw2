@@ -31,6 +31,7 @@ describe('POST /api/movies/:movieId/reviews', () => {
       text: 'Loved it.',
       movie: movie.id,
       user: { id: reviewer.user.id, username: reviewer.user.username },
+      analysis: { status: 'pending', aspects: null },
     });
 
     const details = await request(app).get(`/api/movies/${movie.id}`);
@@ -45,7 +46,7 @@ describe('POST /api/movies/:movieId/reviews', () => {
     expect(res.status).toBe(409);
   });
 
-  it.each([['user'], ['movie']])('rejects a body that sets %s', async (field) => {
+  it.each([['user'], ['movie'], ['analysis']])('rejects a body that sets %s', async (field) => {
     const { movie, owner } = await movieByOwner();
     const reviewer = await createUser();
     const res = await request(app)
@@ -165,5 +166,23 @@ describe('review permissions and validation over HTTP', () => {
       movie: movie.id,
       user: { id: owner.user.id },
     });
+  });
+});
+
+describe('POST /api/reviews/:id/analysis', () => {
+  it('lets only an admin ask for a new analysis', async () => {
+    const { movie, owner } = await movieByOwner();
+    const admin = await createUser({ role: 'admin' });
+    const { id } = await seedReview(movie.id, owner.actor, 8);
+    const url = `/api/reviews/${id}/analysis`;
+
+    expect((await request(app).post(url)).status).toBe(401);
+    expect((await request(app).post(url).set(authHeader(owner.token))).status).toBe(403);
+    const missing = `/api/reviews/${new Types.ObjectId()}/analysis`;
+    expect((await request(app).post(missing).set(authHeader(admin.token))).status).toBe(404);
+
+    const res = await request(app).post(url).set(authHeader(admin.token));
+    expect(res.status).toBe(202);
+    expect(res.body).toMatchObject({ id, analysis: { status: 'pending' } });
   });
 });

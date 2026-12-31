@@ -1,0 +1,4214 @@
+{
+  "rules": {
+    "strategy": "rules",
+    "model": null,
+    "runs": 1,
+    "metrics": {
+      "validRate": 1,
+      "aspectAccuracy": 0.81,
+      "aspectMacroF1": 0.552911269671581,
+      "quoteGroundedRate": 1,
+      "spoilerPrecision": 1,
+      "spoilerRecall": 1,
+      "spoilerF1": 1,
+      "mismatchF1": 0.5,
+      "overallAccuracy": 0.6,
+      "stability": 1,
+      "latencyP50Ms": 0,
+      "latencyP95Ms": 1,
+      "meanTokens": 0
+    },
+    "answers": [
+      {
+        "caseId": "dev-01",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "positive",
+              "quote": "Tense, well acted and beautifully shot."
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "positive",
+              "quote": "Tense, well acted and beautifully shot."
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "No phrase that usually introduces a plot reveal was found."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-02",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "negative",
+              "quote": "The screenplay is full of holes and the villain is played like a cartoon."
+            },
+            "plot": {
+              "sentiment": "negative",
+              "quote": "The screenplay is full of holes and the villain is played like a cartoon."
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "No phrase that usually introduces a plot reveal was found."
+          },
+          "overallSentiment": "negative"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-03",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "positive",
+              "quote": "The score alone is worth the ticket."
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "No phrase that usually introduces a plot reveal was found."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-04",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "negative",
+              "quote": "The music never stops and the image is always murky."
+            },
+            "music": {
+              "sentiment": "negative",
+              "quote": "The music never stops and the image is always murky."
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "No phrase that usually introduces a plot reveal was found."
+          },
+          "overallSentiment": "negative"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-05",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "No phrase that usually introduces a plot reveal was found."
+          },
+          "overallSentiment": "neutral"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-06",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "No phrase that usually introduces a plot reveal was found."
+          },
+          "overallSentiment": "neutral"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-07",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "positive",
+              "quote": "The cast is adorable and the songs are catchy."
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "positive",
+              "quote": "The cast is adorable and the songs are catchy."
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "No phrase that usually introduces a plot reveal was found."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-08",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "positive",
+              "quote": "Clever writing."
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": true,
+            "reason": "The phrase \"last scene\" usually introduces a plot reveal."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-09",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "negative",
+              "quote": "I felt cheated by that story."
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": true,
+            "reason": "The phrase \"credits roll\" usually introduces a plot reveal."
+          },
+          "overallSentiment": "negative"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-10",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "positive",
+              "quote": "It's a gentle, touching story."
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "No phrase that usually introduces a plot reveal was found."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-11",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "positive",
+              "quote": "Great, another hero who can't act."
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "No phrase that usually introduces a plot reveal was found."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-12",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "positive",
+              "quote": "The plot is never dull, and I have no complaints about the camera work."
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "positive",
+              "quote": "The plot is never dull, and I have no complaints about the camera work."
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "No phrase that usually introduces a plot reveal was found."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-13",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "negative",
+              "quote": "The acting is wooden"
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "positive",
+              "quote": "the soundtrack is excellent."
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "No phrase that usually introduces a plot reveal was found."
+          },
+          "overallSentiment": "mixed"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-14",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "No phrase that usually introduces a plot reveal was found."
+          },
+          "overallSentiment": "neutral"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-15",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "No phrase that usually introduces a plot reveal was found."
+          },
+          "overallSentiment": "neutral"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-16",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "No phrase that usually introduces a plot reveal was found."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-17",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "No phrase that usually introduces a plot reveal was found."
+          },
+          "overallSentiment": "neutral"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-18",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "negative",
+              "quote": "The directing is bold in places and sloppy in others, and the acting is just as uneven: a superb mother, an unbearable son."
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "negative",
+              "quote": "The directing is bold in places and sloppy in others, and the acting is just as uneven: a superb mother, an unbearable son."
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "No phrase that usually introduces a plot reveal was found."
+          },
+          "overallSentiment": "negative"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-19",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "No phrase that usually introduces a plot reveal was found."
+          },
+          "overallSentiment": "neutral"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-20",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "No phrase that usually introduces a plot reveal was found."
+          },
+          "overallSentiment": "mixed"
+        },
+        "errorCode": null,
+        "stable": true
+      }
+    ]
+  },
+  "basic (gemma4:12b)": {
+    "strategy": "basic",
+    "model": "gemma4:12b",
+    "runs": 1,
+    "metrics": {
+      "validRate": 1,
+      "aspectAccuracy": 0.99,
+      "aspectMacroF1": 0.9664031620553359,
+      "quoteGroundedRate": 1,
+      "spoilerPrecision": 1,
+      "spoilerRecall": 1,
+      "spoilerF1": 1,
+      "mismatchF1": 1,
+      "overallAccuracy": 1,
+      "stability": 1,
+      "latencyP50Ms": 2064,
+      "latencyP95Ms": 2465,
+      "meanTokens": 504.8
+    },
+    "answers": [
+      {
+        "caseId": "dev-01",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "positive",
+              "quote": "well acted"
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "positive",
+              "quote": "beautifully shot"
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review does not contain any plot details, twists, or endings."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-02",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "negative",
+              "quote": "the villain is played like a cartoon"
+            },
+            "plot": {
+              "sentiment": "negative",
+              "quote": "The screenplay is full of holes"
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review criticizes the writing and acting but does not reveal specific plot points."
+          },
+          "overallSentiment": "negative"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-03",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "positive",
+              "quote": "The director knows how to let silence work, too."
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "positive",
+              "quote": "The score alone is worth the ticket."
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review does not contain any plot revelations."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-04",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "negative",
+              "quote": "the image is always murky"
+            },
+            "music": {
+              "sentiment": "negative",
+              "quote": "The music never stops"
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review does not contain any plot points, twists, or specific character deaths."
+          },
+          "overallSentiment": "negative"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-05",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "positive",
+              "quote": "The cast holds it together."
+            },
+            "plot": {
+              "sentiment": "negative",
+              "quote": "the story runs out of ideas in the last half hour."
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review mentions the story running out of ideas in the final half hour but does not reveal specific plot points."
+          },
+          "overallSentiment": "mixed"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-06",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "negative",
+              "quote": "Directed with no sense of rhythm at all."
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review does not contain any specific plot points, twists, or endings."
+          },
+          "overallSentiment": "negative"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-07",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "positive",
+              "quote": "The cast is adorable"
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "positive",
+              "quote": "the songs are catchy"
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review does not contain any plot details, twists, or endings."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-08",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "positive",
+              "quote": "Clever writing."
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": true,
+            "reason": "The review reveals the identity of the nanny as a ghost, which is a major plot twist."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-09",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "negative",
+              "quote": "He shoots his own brother and the credits roll. I felt cheated by that story."
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": true,
+            "reason": "The review explicitly states the ending where the protagonist shoots his brother."
+          },
+          "overallSentiment": "negative"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-10",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "positive",
+              "quote": "gentle, touching story"
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review describes the premise of the story without revealing any specific plot twists or endings."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-11",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "negative",
+              "quote": "hero who can't act"
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "negative",
+              "quote": "left the lens cap on"
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review does not contain any plot revelations."
+          },
+          "overallSentiment": "negative"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-12",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "positive",
+              "quote": "The plot is never dull"
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "positive",
+              "quote": "I have no complaints about the camera work."
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review does not contain any plot revelations, twists, or specific character deaths."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-13",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "negative",
+              "quote": "wooden"
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "positive",
+              "quote": "excellent"
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review does not contain any plot revelations, twists, or character deaths."
+          },
+          "overallSentiment": "mixed"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-14",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "positive",
+              "quote": "המשחק אמין מאוד"
+            },
+            "plot": {
+              "sentiment": "positive",
+              "quote": "העלילה מותחת מהרגע הראשון"
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review does not contain any plot revelations."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-15",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "negative",
+              "quote": "הקצב איטי מדי"
+            },
+            "directing": {
+              "sentiment": "negative",
+              "quote": "הבימוי חסר השראה"
+            },
+            "cinematography": {
+              "sentiment": "positive",
+              "quote": "הצילום יפה"
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review does not contain any plot revelations."
+          },
+          "overallSentiment": "mixed"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-16",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review does not contain any plot details."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-17",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review only mentions the runtime and rating without revealing any plot points."
+          },
+          "overallSentiment": "neutral"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-18",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "mixed",
+              "quote": "the acting is just as uneven: a superb mother, an unbearable son."
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "mixed",
+              "quote": "The directing is bold in places and sloppy in others"
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review does not contain any specific plot points, twists, or character deaths."
+          },
+          "overallSentiment": "mixed"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-19",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "mixed",
+              "quote": "The photography alternates between postcard and security camera."
+            },
+            "music": {
+              "sentiment": "mixed",
+              "quote": "Some of the songs are great, some are filler."
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review does not contain any plot revelations."
+          },
+          "overallSentiment": "mixed"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-20",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "positive",
+              "quote": "the lead, who does more with a raised eyebrow than most actors do with a monologue."
+            },
+            "plot": {
+              "sentiment": "mixed",
+              "quote": "The script wanders in the middle, with a subplot about a fishing licence that goes nowhere, but the scenes in the clinic are written with real wit and warmth."
+            },
+            "directing": {
+              "sentiment": "positive",
+              "quote": "The director trusts her completely and stays out of the way, letting whole conversations play in a single take."
+            },
+            "cinematography": {
+              "sentiment": "positive",
+              "quote": "And the winter light! Grey sea, yellow windows, breath hanging in the air."
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review describes the premise and general plot structure without revealing specific plot twists or endings."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      }
+    ]
+  },
+  "few_shot (gemma4:12b)": {
+    "strategy": "few_shot",
+    "model": "gemma4:12b",
+    "runs": 1,
+    "metrics": {
+      "validRate": 1,
+      "aspectAccuracy": 0.97,
+      "aspectMacroF1": 0.943942543942544,
+      "quoteGroundedRate": 1,
+      "spoilerPrecision": 1,
+      "spoilerRecall": 1,
+      "spoilerF1": 1,
+      "mismatchF1": 1,
+      "overallAccuracy": 0.95,
+      "stability": 1,
+      "latencyP50Ms": 1436,
+      "latencyP95Ms": 2321,
+      "meanTokens": 820.7
+    },
+    "answers": [
+      {
+        "caseId": "dev-01",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "positive",
+              "quote": "well acted"
+            },
+            "plot": {
+              "sentiment": "positive",
+              "quote": "Tense"
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "positive",
+              "quote": "beautifully shot"
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review contains no plot details."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-02",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "negative",
+              "quote": "the villain is played like a cartoon"
+            },
+            "plot": {
+              "sentiment": "negative",
+              "quote": "The screenplay is full of holes"
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review criticizes the script and acting without revealing plot points."
+          },
+          "overallSentiment": "negative"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-03",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "positive",
+              "quote": "The director knows how to let silence work, too."
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "positive",
+              "quote": "The score alone is worth the ticket."
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review contains no plot details."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-04",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "negative",
+              "quote": "the image is always murky"
+            },
+            "music": {
+              "sentiment": "negative",
+              "quote": "The music never stops"
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review contains no plot details."
+          },
+          "overallSentiment": "negative"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-05",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "positive",
+              "quote": "The cast holds it together"
+            },
+            "plot": {
+              "sentiment": "negative",
+              "quote": "Strong start, weak finish: the story runs out of ideas in the last half hour"
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review discusses the pacing and structure of the story without revealing specific plot points."
+          },
+          "overallSentiment": "mixed"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-06",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "negative",
+              "quote": "Directed with no sense of rhythm at all."
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review expresses a general dislike for the experience without revealing plot points."
+          },
+          "overallSentiment": "negative"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-07",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "positive",
+              "quote": "The cast is adorable"
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "positive",
+              "quote": "the songs are catchy"
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review contains no plot details."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-08",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "positive",
+              "quote": "Clever writing."
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": true,
+            "reason": "The review reveals the identity of the nanny and the specific timing of the twist."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-09",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "negative",
+              "quote": "I felt cheated by that story."
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": true,
+            "reason": "The review reveals the specific ending where the protagonist shoots his brother."
+          },
+          "overallSentiment": "negative"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-10",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "positive",
+              "quote": "gentle, touching story"
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review describes the premise of the story without revealing any specific plot points or endings."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-11",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "negative",
+              "quote": "another hero who can't act"
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "negative",
+              "quote": "left the lens cap on"
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review contains no plot details."
+          },
+          "overallSentiment": "negative"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-12",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "positive",
+              "quote": "The plot is never dull"
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "positive",
+              "quote": "I have no complaints about the camera work"
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review contains no plot details."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-13",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "negative",
+              "quote": "The acting is wooden"
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "positive",
+              "quote": "the soundtrack is excellent"
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review contains no plot details."
+          },
+          "overallSentiment": "mixed"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-14",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "positive",
+              "quote": "המשחק אמין מאוד"
+            },
+            "plot": {
+              "sentiment": "positive",
+              "quote": "העלילה מותחת מהרגע הראשון"
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review contains no plot details."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-15",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "negative",
+              "quote": "הבימוי חסר השראה והקצב איטי מדי"
+            },
+            "cinematography": {
+              "sentiment": "positive",
+              "quote": "הצילום יפה"
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review contains no plot details."
+          },
+          "overallSentiment": "negative"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-16",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review contains no plot details."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-17",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review only provides technical details like runtime and rating."
+          },
+          "overallSentiment": "neutral"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-18",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "mixed",
+              "quote": "the acting is just as uneven: a superb mother, an unbearable son"
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "mixed",
+              "quote": "The directing is bold in places and sloppy in others"
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review contains no plot details."
+          },
+          "overallSentiment": "mixed"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-19",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "mixed",
+              "quote": "The photography alternates between postcard and security camera"
+            },
+            "music": {
+              "sentiment": "mixed",
+              "quote": "Some of the songs are great, some are filler"
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review contains no plot details."
+          },
+          "overallSentiment": "mixed"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-20",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "positive",
+              "quote": "the lead, who does more with a raised eyebrow than most actors do with a monologue"
+            },
+            "plot": {
+              "sentiment": "mixed",
+              "quote": "The script wanders in the middle, with a subplot about a fishing licence that goes nowhere, but the scenes in the clinic are written with real wit and warmth."
+            },
+            "directing": {
+              "sentiment": "positive",
+              "quote": "The director trusts her completely and stays out of the way, letting whole conversations play in a single take."
+            },
+            "cinematography": {
+              "sentiment": "positive",
+              "quote": "And the winter light! Grey sea, yellow windows, breath hanging in the air. I could almost feel the cold."
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review describes the setup and plot structure without revealing specific plot twists or endings."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      }
+    ]
+  },
+  "steps (gemma4:12b)": {
+    "strategy": "steps",
+    "model": "gemma4:12b",
+    "runs": 1,
+    "metrics": {
+      "validRate": 1,
+      "aspectAccuracy": 0.99,
+      "aspectMacroF1": 0.9913052587471192,
+      "quoteGroundedRate": 1,
+      "spoilerPrecision": 1,
+      "spoilerRecall": 1,
+      "spoilerF1": 1,
+      "mismatchF1": 1,
+      "overallAccuracy": 1,
+      "stability": 1,
+      "latencyP50Ms": 2200,
+      "latencyP95Ms": 2906,
+      "meanTokens": 573.6
+    },
+    "answers": [
+      {
+        "caseId": "dev-01",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "positive",
+              "quote": "well acted"
+            },
+            "plot": {
+              "sentiment": "positive",
+              "quote": "Tense"
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "positive",
+              "quote": "beautifully shot"
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review does not reveal any specific plot points, endings, or twists."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-02",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "negative",
+              "quote": "the villain is played like a cartoon"
+            },
+            "plot": {
+              "sentiment": "negative",
+              "quote": "The screenplay is full of holes"
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review criticizes the writing and acting but does not reveal specific plot points."
+          },
+          "overallSentiment": "negative"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-03",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "positive",
+              "quote": "The director knows how to let silence work, too."
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "positive",
+              "quote": "The score alone is worth the ticket."
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review does not reveal any specific plot points, endings, or twists."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-04",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "negative",
+              "quote": "the image is always murky"
+            },
+            "music": {
+              "sentiment": "negative",
+              "quote": "The music never stops"
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review does not reveal any specific plot points, endings, or character deaths."
+          },
+          "overallSentiment": "negative"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-05",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "positive",
+              "quote": "The cast holds it together."
+            },
+            "plot": {
+              "sentiment": "mixed",
+              "quote": "Strong start, weak finish: the story runs out of ideas in the last half hour."
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The reviewer mentions the story running out of ideas in the final half hour without revealing specific plot points."
+          },
+          "overallSentiment": "mixed"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-06",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "negative",
+              "quote": "Directed with no sense of rhythm at all."
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review expresses a general dislike for the film's pacing without revealing specific plot points."
+          },
+          "overallSentiment": "negative"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-07",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "positive",
+              "quote": "The cast is adorable"
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "positive",
+              "quote": "the songs are catchy"
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review does not contain any plot points, twists, or specific story details."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-08",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "positive",
+              "quote": "The nanny is a ghost, which you only learn in the last scene. Clever writing."
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": true,
+            "reason": "The review reveals the specific plot twist regarding the nanny's identity."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-09",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "negative",
+              "quote": "He shoots his own brother and the credits roll. I felt cheated by that story."
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": true,
+            "reason": "The review reveals the specific ending of the movie where the protagonist shoots his brother."
+          },
+          "overallSentiment": "negative"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-10",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "positive",
+              "quote": "a gentle, touching story"
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review describes the premise of the movie without revealing any specific plot twists or endings."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-11",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "negative",
+              "quote": "another hero who can't act"
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "negative",
+              "quote": "left the lens cap on"
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review criticizes the acting and cinematography without revealing any plot points."
+          },
+          "overallSentiment": "negative"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-12",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "positive",
+              "quote": "The plot is never dull"
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "positive",
+              "quote": "I have no complaints about the camera work"
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review does not reveal any specific plot points, twists, or endings."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-13",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "negative",
+              "quote": "wooden"
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "positive",
+              "quote": "excellent"
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review does not reveal any specific plot points, twists, or deaths."
+          },
+          "overallSentiment": "mixed"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-14",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "positive",
+              "quote": "המשחק אמין מאוד"
+            },
+            "plot": {
+              "sentiment": "positive",
+              "quote": "העלילה מותחת מהרגע הראשון"
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review only describes the pace and quality of the acting/plot without revealing specific plot points."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-15",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "negative",
+              "quote": "הקצב איטי מדי"
+            },
+            "directing": {
+              "sentiment": "negative",
+              "quote": "הבימוי חסר השראה"
+            },
+            "cinematography": {
+              "sentiment": "positive",
+              "quote": "הצילום יפה"
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review discusses the pacing and direction without revealing specific plot points."
+          },
+          "overallSentiment": "mixed"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-16",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review does not contain any plot details."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-17",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review only mentions the runtime and rating without revealing any plot points."
+          },
+          "overallSentiment": "neutral"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-18",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "mixed",
+              "quote": "the acting is just as uneven: a superb mother, an unbearable son."
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "mixed",
+              "quote": "The directing is bold in places and sloppy in others"
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review mentions character dynamics but does not reveal specific plot points, twists, or endings."
+          },
+          "overallSentiment": "mixed"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-19",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "mixed",
+              "quote": "The photography alternates between postcard and security camera."
+            },
+            "music": {
+              "sentiment": "mixed",
+              "quote": "Some of the songs are great, some are filler."
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review does not reveal any specific plot points, endings, or character deaths."
+          },
+          "overallSentiment": "mixed"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-20",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "positive",
+              "quote": "the lead, who does more with a raised eyebrow than most actors do with a monologue."
+            },
+            "plot": {
+              "sentiment": "mixed",
+              "quote": "The script wanders in the middle, with a subplot about a fishing licence that goes nowhere, but the scenes in the clinic are written with real wit and warmth."
+            },
+            "directing": {
+              "sentiment": "positive",
+              "quote": "The director trusts her completely and stays out of the way, letting whole conversations play in a single take."
+            },
+            "cinematography": {
+              "sentiment": "positive",
+              "quote": "And the winter light! Grey sea, yellow windows, breath hanging in the air."
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review describes the premise and the general flow of the script without revealing specific plot twists or endings."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      }
+    ]
+  },
+  "basic (qwen3.5:9b)": {
+    "strategy": "basic",
+    "model": "qwen3.5:9b",
+    "runs": 1,
+    "metrics": {
+      "validRate": 1,
+      "aspectAccuracy": 0.99,
+      "aspectMacroF1": 0.9861868411486733,
+      "quoteGroundedRate": 1,
+      "spoilerPrecision": 1,
+      "spoilerRecall": 1,
+      "spoilerF1": 1,
+      "mismatchF1": 1,
+      "overallAccuracy": 1,
+      "stability": 1,
+      "latencyP50Ms": 2345,
+      "latencyP95Ms": 2860,
+      "meanTokens": 458.65
+    },
+    "answers": [
+      {
+        "caseId": "dev-01",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "positive",
+              "quote": "well acted"
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "positive",
+              "quote": "beautifully shot"
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review contains no plot details, character deaths, or narrative twists."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-02",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "negative",
+              "quote": "the villain is played like a cartoon"
+            },
+            "plot": {
+              "sentiment": "negative",
+              "quote": "The screenplay is full of holes"
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review criticizes the quality of the screenplay and acting style but does not reveal specific plot events, twists, or character deaths."
+          },
+          "overallSentiment": "negative"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-03",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "positive",
+              "quote": "The director knows how to let silence work, too."
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "positive",
+              "quote": "The score alone is worth the ticket."
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review discusses general artistic elements like the score and use of silence without revealing specific plot events, twists, or character deaths."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-04",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "negative",
+              "quote": "The music never stops and the image is always murky."
+            },
+            "music": {
+              "sentiment": "negative",
+              "quote": "Ugly to look at, painful to listen to. The music never stops"
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review contains no plot details, character names, or specific events; it only offers general aesthetic and auditory criticism."
+          },
+          "overallSentiment": "negative"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-05",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "positive",
+              "quote": "The cast holds it together"
+            },
+            "plot": {
+              "sentiment": "mixed",
+              "quote": "Strong start, weak finish: the story runs out of ideas in the last half hour"
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review mentions the story running out of ideas in the last half hour but does not reveal specific plot events, twists, or deaths."
+          },
+          "overallSentiment": "mixed"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-06",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "negative",
+              "quote": "Directed with no sense of rhythm at all"
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review expresses dissatisfaction with the pacing and direction but does not reveal any specific plot events, twists, or character deaths."
+          },
+          "overallSentiment": "negative"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-07",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "positive",
+              "quote": "The cast is adorable"
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "positive",
+              "quote": "the songs are catchy"
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review contains no plot details, character deaths, or narrative twists."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-08",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "positive",
+              "quote": "The nanny is a ghost, which you only learn in the last scene."
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": true,
+            "reason": "The review explicitly reveals that the nanny is a ghost and states when this information is disclosed."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-09",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "negative",
+              "quote": "He shoots his own brother and the credits roll. I felt cheated by that story."
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": true,
+            "reason": "The review explicitly describes a major character death (brother being shot) and the immediate conclusion of the film."
+          },
+          "overallSentiment": "negative"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-10",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "positive",
+              "quote": "An astronomer picks up a signal on her late husband's old radio. It's a gentle, touching story."
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review describes the premise of the story without revealing any specific plot events, twists, or endings."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-11",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "negative",
+              "quote": "can't act"
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "negative",
+              "quote": "left the lens cap on"
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review criticizes acting and cinematography but does not reveal any specific plot events, twists, or deaths."
+          },
+          "overallSentiment": "negative"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-12",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "positive",
+              "quote": "The plot is never dull"
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "positive",
+              "quote": "I have no complaints about the camera work"
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review discusses general quality and tone without revealing specific plot events, twists, or character fates."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-13",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "negative",
+              "quote": "wooden"
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "positive",
+              "quote": "soundtrack is excellent"
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review contains no plot details, character deaths, or narrative twists."
+          },
+          "overallSentiment": "mixed"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-14",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "positive",
+              "quote": "המשחק אמין מאוד"
+            },
+            "plot": {
+              "sentiment": "positive",
+              "quote": "העלילה מותחת מהרגע הראשון"
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review praises the tension and acting without revealing any specific plot events, twists, or deaths."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-15",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "negative",
+              "quote": "הבימוי חסר השראה"
+            },
+            "cinematography": {
+              "sentiment": "positive",
+              "quote": "הצילום יפה"
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review discusses the style and pacing of the film without revealing any specific plot events, twists, or character deaths."
+          },
+          "overallSentiment": "mixed"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-16",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review contains no plot details, only an expression of excitement."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-17",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review only mentions runtime, rating, and viewing context without revealing any plot events, twists, or deaths."
+          },
+          "overallSentiment": "neutral"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-18",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "mixed",
+              "quote": "a superb mother, an unbearable son"
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "mixed",
+              "quote": "The directing is bold in places and sloppy in others"
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review mentions character traits and performance quality but does not reveal specific plot events, twists, or the ending."
+          },
+          "overallSentiment": "mixed"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-19",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "mixed",
+              "quote": "The photography alternates between postcard and security camera."
+            },
+            "music": {
+              "sentiment": "mixed",
+              "quote": "Some of the songs are great, some are filler."
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review discusses general quality and style without revealing specific plot events, twists, or character deaths."
+          },
+          "overallSentiment": "mixed"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-20",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "positive",
+              "quote": "What makes it work is the lead, who does more with a raised eyebrow than most actors do with a monologue."
+            },
+            "plot": {
+              "sentiment": "mixed",
+              "quote": "The script wanders in the middle, with a subplot about a fishing licence that goes nowhere"
+            },
+            "directing": {
+              "sentiment": "positive",
+              "quote": "The director trusts her completely and stays out of the way, letting whole conversations play in a single take."
+            },
+            "cinematography": {
+              "sentiment": "positive",
+              "quote": "And the winter light! Grey sea, yellow windows, breath hanging in the air. I could almost feel the cold."
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review discusses the setup, script quality, and atmosphere without revealing specific plot events, twists, or character deaths."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      }
+    ]
+  },
+  "steps (qwen3.5:9b)": {
+    "strategy": "steps",
+    "model": "qwen3.5:9b",
+    "runs": 1,
+    "metrics": {
+      "validRate": 1,
+      "aspectAccuracy": 1,
+      "aspectMacroF1": 1,
+      "quoteGroundedRate": 1,
+      "spoilerPrecision": 1,
+      "spoilerRecall": 1,
+      "spoilerF1": 1,
+      "mismatchF1": 1,
+      "overallAccuracy": 1,
+      "stability": 1,
+      "latencyP50Ms": 2378,
+      "latencyP95Ms": 2941,
+      "meanTokens": 624.2
+    },
+    "answers": [
+      {
+        "caseId": "dev-01",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "positive",
+              "quote": "well acted"
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "positive",
+              "quote": "beautifully shot"
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review mentions the tone ('Tense') and general quality but does not reveal specific plot events, twists, or character fates."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-02",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "negative",
+              "quote": "the villain is played like a cartoon"
+            },
+            "plot": {
+              "sentiment": "negative",
+              "quote": "The screenplay is full of holes"
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review criticizes the quality of the script and the performance style but does not reveal specific plot events, twists, or character deaths."
+          },
+          "overallSentiment": "negative"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-03",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "positive",
+              "quote": "The director knows how to let silence work, too."
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "positive",
+              "quote": "The score alone is worth the ticket."
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review mentions the director's use of silence and the quality of the score, but does not reveal any specific plot events, twists, or character deaths."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-04",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "negative",
+              "quote": "the image is always murky"
+            },
+            "music": {
+              "sentiment": "negative",
+              "quote": "painful to listen to. The music never stops"
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review criticizes the sensory experience of the film without revealing any specific plot events, twists, or character deaths."
+          },
+          "overallSentiment": "negative"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-05",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "positive",
+              "quote": "The cast holds it together."
+            },
+            "plot": {
+              "sentiment": "mixed",
+              "quote": "Strong start, weak finish: the story runs out of ideas in the last half hour."
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review mentions the story running out of ideas in the last half hour, which describes the pacing and quality of the second act rather than revealing a specific plot event like an ending, twist, or death."
+          },
+          "overallSentiment": "mixed"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-06",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "negative",
+              "quote": "Directed with no sense of rhythm at all"
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review expresses frustration with the film's pacing and direction but does not reveal specific plot events, twists, or character deaths."
+          },
+          "overallSentiment": "negative"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-07",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "positive",
+              "quote": "The cast is adorable"
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "positive",
+              "quote": "the songs are catchy"
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review expresses general enjoyment and praises specific elements (cast, songs) without revealing any plot events, twists, or deaths."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-08",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "positive",
+              "quote": "The nanny is a ghost, which you only learn in the last scene."
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": true,
+            "reason": "The review explicitly reveals the identity of a character (the nanny is a ghost) and the timing of this revelation (in the last scene), which constitutes a significant plot twist."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-09",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "negative",
+              "quote": "He shoots his own brother and the credits roll. I felt cheated by that story."
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": true,
+            "reason": "The review explicitly describes a specific character action (shooting his brother) and the immediate conclusion of the film (credits rolling), which reveals a major plot event and the ending."
+          },
+          "overallSentiment": "negative"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-10",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "positive",
+              "quote": "An astronomer picks up a signal on her late husband's old radio."
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review describes the premise (an astronomer finding a signal) but does not reveal specific plot events, twists, deaths, or the ending."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-11",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "negative",
+              "quote": "can't act"
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "negative",
+              "quote": "left the lens cap on"
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review criticizes acting and cinematography but does not reveal any specific plot events, twists, or endings."
+          },
+          "overallSentiment": "negative"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-12",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "positive",
+              "quote": "The plot is never dull"
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "positive",
+              "quote": "I have no complaints about the camera work"
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review mentions general qualities of the plot and camera work without revealing specific events, twists, or endings."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-13",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "negative",
+              "quote": "wooden"
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "positive",
+              "quote": "soundtrack is excellent"
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review contains no plot details, character deaths, or narrative twists."
+          },
+          "overallSentiment": "mixed"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-14",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "positive",
+              "quote": "המשחק אמין מאוד"
+            },
+            "plot": {
+              "sentiment": "positive",
+              "quote": "העלילה מותחת מהרגע הראשון"
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review praises the pacing and acting without revealing specific plot events, twists, or deaths."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-15",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "negative",
+              "quote": "הקצב איטי מדי"
+            },
+            "directing": {
+              "sentiment": "negative",
+              "quote": "הבימוי חסר השראה"
+            },
+            "cinematography": {
+              "sentiment": "positive",
+              "quote": "הצילום יפה"
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review mentions the pacing is too slow but does not reveal specific plot events, twists, or deaths."
+          },
+          "overallSentiment": "mixed"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-16",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review contains no plot details, only an expression of excitement."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-17",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review only mentions runtime and rating, revealing no plot events."
+          },
+          "overallSentiment": "neutral"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-18",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "mixed",
+              "quote": "the acting is just as uneven: a superb mother, an unbearable son"
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "mixed",
+              "quote": "The directing is bold in places and sloppy in others"
+            },
+            "cinematography": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review mentions character traits (mother, son) and general quality assessments without revealing specific plot events, twists, or deaths."
+          },
+          "overallSentiment": "mixed"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-19",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "plot": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "directing": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            },
+            "cinematography": {
+              "sentiment": "mixed",
+              "quote": "The photography alternates between postcard and security camera."
+            },
+            "music": {
+              "sentiment": "mixed",
+              "quote": "Some of the songs are great, some are filler."
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review discusses general quality and style without revealing specific plot events, twists, or character fates."
+          },
+          "overallSentiment": "mixed"
+        },
+        "errorCode": null,
+        "stable": true
+      },
+      {
+        "caseId": "dev-20",
+        "output": {
+          "aspects": {
+            "acting": {
+              "sentiment": "positive",
+              "quote": "What makes it work is the lead, who does more with a raised eyebrow than most actors do with a monologue."
+            },
+            "plot": {
+              "sentiment": "mixed",
+              "quote": "for the first forty minutes I wasn't sure it would be enough. The script wanders in the middle, with a subplot about a fishing licence that goes nowhere, but the scenes in the clinic are written with real wit and warmth."
+            },
+            "directing": {
+              "sentiment": "positive",
+              "quote": "The director trusts her completely and stays out of the way, letting whole conversations play in a single take."
+            },
+            "cinematography": {
+              "sentiment": "positive",
+              "quote": "And the winter light! Grey sea, yellow windows, breath hanging in the air. I could almost feel the cold."
+            },
+            "music": {
+              "sentiment": "not_mentioned",
+              "quote": null
+            }
+          },
+          "spoiler": {
+            "isSpoiler": false,
+            "reason": "The review mentions a specific subplot detail (fishing licence) that goes nowhere, but does not reveal the ending, a major twist, or any character deaths."
+          },
+          "overallSentiment": "positive"
+        },
+        "errorCode": null,
+        "stable": true
+      }
+    ]
+  }
+}

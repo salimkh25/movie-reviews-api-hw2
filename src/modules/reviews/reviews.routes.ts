@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { authenticate } from '../../middlewares/authenticate';
+import { requireRole } from '../../middlewares/requireRole';
 import { validate } from '../../middlewares/validate';
 import {
   createReviewSchema,
@@ -92,6 +93,23 @@ import * as controller from './reviews.controller';
  *       401: { $ref: '#/components/responses/Unauthorized' }
  *       403: { $ref: '#/components/responses/Forbidden' }
  *       404: { $ref: '#/components/responses/NotFound' }
+ * /api/reviews/{id}/analysis:
+ *   post:
+ *     tags: [Reviews]
+ *     summary: Analyze a review again (admin only)
+ *     description: For a failed analysis, or after the analysis strategy was changed. The work is done in the background.
+ *     security: [{ bearerAuth: [] }]
+ *     parameters: [{ $ref: '#/components/parameters/IdPath' }]
+ *     responses:
+ *       202:
+ *         description: Accepted; the review is waiting for analysis
+ *         content:
+ *           application/json:
+ *             schema: { $ref: '#/components/schemas/Review' }
+ *       400: { $ref: '#/components/responses/ValidationError' }
+ *       401: { $ref: '#/components/responses/Unauthorized' }
+ *       403: { $ref: '#/components/responses/Forbidden' }
+ *       404: { $ref: '#/components/responses/NotFound' }
  */
 /** Mounted at /api/movies/:movieId/reviews */
 export const movieReviewsRouter = Router({ mergeParams: true });
@@ -115,3 +133,10 @@ reviewsRouter.patch(
   controller.update,
 );
 reviewsRouter.delete('/:id', authenticate, validate({ params: reviewIdParams }), controller.remove);
+reviewsRouter.post(
+  '/:id/analysis',
+  authenticate,
+  requireRole('admin'),
+  validate({ params: reviewIdParams }),
+  controller.requeueAnalysis,
+);

@@ -4,6 +4,7 @@ import { forbidden, notFound } from '../../utils/AppError';
 import { canModify } from '../../utils/permissions';
 import { escapeRegex } from '../../utils/escapeRegex';
 import { toPaginated, type Paginated } from '../../utils/pagination';
+import { summarizeMovieAnalysis, type AnalysisSummary } from '../analysis/analysis.summary';
 import { deleteReviewsByMovie } from '../reviews/reviews.service';
 import { Movie, toMovieDTO, type MovieDoc, type MovieDTO, type MovieFields } from './movie.model';
 import type { CreateMovieInput, MovieQuery, MovieSort, UpdateMovieInput } from './movies.schemas';
@@ -19,8 +20,14 @@ export async function createMovie(input: CreateMovieInput, actor: AuthUser): Pro
   return toMovieDTO(doc);
 }
 
-export async function getMovieById(id: string): Promise<MovieDTO> {
-  return toMovieDTO(await findMovieOr404(id));
+/** What the movie details show on top of the movie itself. */
+export interface MovieDetailsDTO extends MovieDTO {
+  analysisSummary: AnalysisSummary;
+}
+
+export async function getMovieById(id: string): Promise<MovieDetailsDTO> {
+  const movie = toMovieDTO(await findMovieOr404(id));
+  return { ...movie, analysisSummary: await summarizeMovieAnalysis(id) };
 }
 
 export async function updateMovie(id: string, patch: UpdateMovieInput, actor: AuthUser): Promise<MovieDTO> {

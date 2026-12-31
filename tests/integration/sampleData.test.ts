@@ -9,7 +9,7 @@ useTestDb();
 describe('seedSampleData', () => {
   it('creates demo users, movies and reviews with correct stored ratings', async () => {
     const counts = await seedSampleData();
-    expect(counts).toEqual({ users: 3, movies: 8, reviews: 15 });
+    expect(counts).toEqual({ users: 3, movies: 8, reviews: 20 });
 
     for (const movie of await Movie.find()) {
       const ratings = (await Review.find({ movie: movie._id })).map((r) => r.rating);
@@ -23,7 +23,7 @@ describe('seedSampleData', () => {
 
   it('can be run twice (it replaces the previous demo data)', async () => {
     await seedSampleData();
-    expect(await seedSampleData()).toEqual({ users: 3, movies: 8, reviews: 15 });
+    expect(await seedSampleData()).toEqual({ users: 3, movies: 8, reviews: 20 });
   });
 
   it('creates an admin and regular users that can log in', async () => {

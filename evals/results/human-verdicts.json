@@ -1,0 +1,22 @@
+{
+  "basic/test-12/plot": true,
+  "few_shot/test-22/spoiler": false,
+  "few_shot/test-16/spoiler": true,
+  "few_shot/test-30/cinematography": true,
+  "basic/test-08/plot": true,
+  "few_shot/test-32/plot": true,
+  "few_shot/test-03/spoiler": true,
+  "steps/test-11/acting": true,
+  "few_shot/test-09/music": true,
+  "basic/test-30/music": true,
+  "basic/test-08/acting": true,
+  "steps/test-24/plot": true,
+  "steps/test-30/spoiler": true,
+  "steps/test-37/plot": true,
+  "steps/test-40/directing": true,
+  "basic/test-25/acting": true,
+  "few_shot/test-08/acting": true,
+  "steps/test-22/spoiler": true,
+  "basic/test-23/music": true,
+  "few_shot/test-31/spoiler": true
+}

@@ -1,13 +1,16 @@
 import { Schema, model, type HydratedDocument, type InferSchemaType, type Types } from 'mongoose';
 import { toJSONOptions } from '../../utils/toJSON';
+import { analysisSchema, toAnalysisDTO, type AnalysisDTO, type StoredAnalysis } from '../analysis/analysis.model';
 
 const reviewSchema = new Schema(
   {
     movie: { type: Schema.Types.ObjectId, ref: 'Movie', required: true },
     user: { type: Schema.Types.ObjectId, ref: 'User', required: true },
     rating: { type: Number, required: true, min: 1, max: 10 },
-    // Stored as the user wrote it (trimmed only) so v2 can feed it to an AI summarizer unchanged.
+    // Stored as the user wrote it (trimmed only): the analysis quotes it word for word.
     text: { type: String, required: true, trim: true, maxlength: 2000 },
+    // Saved together with the review, so a review can never be stored without being queued for analysis.
+    analysis: { type: analysisSchema, default: () => ({}) },
   },
   { timestamps: true, toJSON: toJSONOptions },
 );
@@ -17,9 +20,12 @@ reviewSchema.index({ movie: 1, createdAt: -1 });
 // V2 readiness: find a movie's reviews changed since its AI summary was generated.
 reviewSchema.index({ movie: 1, updatedAt: -1 });
 
-export type ReviewFields = InferSchemaType<typeof reviewSchema>;
+// The worker looks for the oldest review that is due.
+reviewSchema.index({ 'analysis.status': 1, 'analysis.nextAttemptAt': 1 });
+
+export type ReviewFields = Omit<InferSchemaType<typeof reviewSchema>, 'analysis'> & { analysis: StoredAnalysis };
 export type ReviewDoc = HydratedDocument<ReviewFields>;
-export const Review = model('Review', reviewSchema);
+export const Review = model<ReviewFields>('Review', reviewSchema);
 
 export interface ReviewDTO {
   id: string;
@@ -28,6 +34,7 @@ export interface ReviewDTO {
   user: { id: string | null; username: string };
   rating: number;
   text: string;
+  analysis: AnalysisDTO;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -42,6 +49,7 @@ export function toReviewDTO(doc: ReviewDoc): ReviewDTO {
     user: user ? { id: String(user._id), username: user.username } : { id: null, username: '[deleted]' },
     rating: doc.rating,
     text: doc.text,
+    analysis: toAnalysisDTO(doc.toObject().analysis),
     createdAt: doc.createdAt,
     updatedAt: doc.updatedAt,
   };

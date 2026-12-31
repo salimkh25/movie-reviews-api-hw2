@@ -18,3 +18,5 @@ jobs:
       - run: npm run format:check
       - run: npm run build
       - run: npm run test:coverage
+      # Needs no model: fails if a change makes the rule-based analyzer worse on the dev set.
+      - run: npm run eval -- --split dev --strategy rules --runs 1 --gate
