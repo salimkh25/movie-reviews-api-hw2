@@ -31,6 +31,12 @@ describe('errorHandler', () => {
     expect(res.body.error.code).toBe('INVALID_ID');
   });
 
+  it('maps an item that was deleted while it was being saved to 404', () => {
+    const res = run(new mongoose.Error.DocumentNotFoundError({ _id: '1' } as any));
+    expect(res.statusCode).toBe(404);
+    expect(res.body.error.code).toBe('NOT_FOUND');
+  });
+
   it('maps a duplicate key error to 409 CONFLICT naming the field', () => {
     const res = run({ code: 11000, keyValue: { email: 'a@b.c' } });
     expect(res.statusCode).toBe(409);

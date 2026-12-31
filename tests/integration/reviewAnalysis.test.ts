@@ -98,3 +98,34 @@ it('shows reviews saved before this feature existed as pending', async () => {
   } as any);
   expect((await getReviewById(String(insertedId))).analysis).toEqual(PENDING);
 });
+
+describe('an edit that overlaps with another change', () => {
+  /** Runs `change` after the edit has read the review and before it saves it. */
+  const beforeSave = (change: () => Promise<unknown>) => {
+    const save = Review.prototype.save;
+    jest.spyOn(Review.prototype, 'save').mockImplementationOnce(async function (this: any, ...args: any[]) {
+      await change();
+      return save.apply(this, args as any);
+    });
+  };
+  afterEach(() => jest.restoreAllMocks());
+
+  it('compares the new rating with the new text, not with the one it read', async () => {
+    const { actor, review } = await reviewWithRating(5);
+    await markAnalyzed(review.id, analysisResult({}, { overallSentiment: 'negative' }));
+    beforeSave(async () => {
+      await updateReview(review.id, { text: 'The acting was great.' }, actor);
+      await markAnalyzed(review.id, analysisResult({}, { overallSentiment: 'positive' }));
+    });
+    const updated = await updateReview(review.id, { rating: 9 }, actor);
+    expect(updated).toMatchObject({ rating: 9, text: 'The acting was great.' });
+    expect(updated.analysis.ratingMismatch).toEqual({ isMismatch: false, reason: null });
+    expect((await getReviewById(review.id)).analysis).toEqual(updated.analysis);
+  });
+
+  it('answers 404 when the review is deleted meanwhile', async () => {
+    const { actor, review } = await reviewWithRating(5);
+    beforeSave(() => Review.deleteOne({ _id: review.id }));
+    await expect(updateReview(review.id, { rating: 9 }, actor)).rejects.toMatchObject({ status: 404 });
+  });
+});

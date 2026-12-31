@@ -118,9 +118,10 @@ describe('processNext', () => {
     expect(await processNext(fakeAnalyzer(), now)).toBe('done');
   });
 
-  it('gives up on a review after three timeouts', async () => {
+  // A refused request is often a wrong setting, so it must not fail the whole queue at once.
+  it.each(['TIMEOUT', 'REJECTED'] as const)('gives up on a review after the third %s', async (code) => {
     const { review } = await pendingReview();
-    const slow = failing(new LLMError('TIMEOUT', 'slow'));
+    const slow = failing(new LLMError(code, 'slow'));
     const start = new Date();
     expect(await processNext(slow, later(start, 1))).toBe('retry');
     expect(await processNext(slow, later(start, 100))).toBe('retry');
@@ -138,7 +139,6 @@ describe('processNext', () => {
 
   it.each([
     [new LLMError('INVALID_RESPONSE', 'nonsense'), 'INVALID_RESPONSE'],
-    [new LLMError('REJECTED', 'invalid format'), 'REJECTED'],
     [new Error('bug'), 'INTERNAL'],
   ])('marks a review that fails with "%s" and moves on to the next', async (error, errorCode) => {
     const { review: bad } = await pendingReview(5, 'bad');

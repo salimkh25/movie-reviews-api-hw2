@@ -90,6 +90,15 @@ describe('scores', () => {
   });
 
   it('measures agreement only over items both a person and the judge decided', () => {
-    expect(agreement(verdicts, { a: true, b: true, c: true })).toEqual({ agreed: 1, compared: 2, rate: 0.5 });
+    const human = { claim: 'c', evidence: 'e', pass: true };
+    expect(agreement(verdicts, { a: human, b: human, c: human } as any)).toEqual({ agreed: 1, compared: 2, rate: 0.5 });
+  });
+
+  it('skips a human verdict that was given on another claim or quote', () => {
+    const human = {
+      a: { claim: 'the opposite', evidence: 'e', pass: false },
+      d: { claim: 'c', evidence: 'another quote', pass: false },
+    };
+    expect(agreement(verdicts, human as any)).toEqual({ agreed: 0, compared: 0, rate: 0 });
   });
 });

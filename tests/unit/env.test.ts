@@ -1,3 +1,4 @@
+import { readFileSync } from 'fs';
 import jwt from 'jsonwebtoken';
 import { parseEnv } from '../../src/config/env';
 import { signToken } from '../../src/modules/auth/jwt';
@@ -14,6 +15,16 @@ describe('parseEnv', () => {
 
   it('rejects a JWT secret shorter than 32 characters', () => {
     expect(() => parseEnv({ ...valid, JWT_SECRET: 'short-secret' })).toThrow(/JWT_SECRET/);
+  });
+
+  it('rejects the placeholder secret of .env.example, which everyone can read', () => {
+    const example = /^JWT_SECRET=(.*)$/m.exec(readFileSync('.env.example', 'utf8'))![1];
+    expect(() => parseEnv({ ...valid, JWT_SECRET: example })).toThrow(/JWT_SECRET/);
+  });
+
+  it('rejects an LLM_TIMEOUT_MS that fetch would cut off by itself after 5 minutes', () => {
+    expect(parseEnv({ ...valid, LLM_TIMEOUT_MS: '240000' }).LLM_TIMEOUT_MS).toBe(240_000);
+    expect(() => parseEnv({ ...valid, LLM_TIMEOUT_MS: '300000' })).toThrow(/LLM_TIMEOUT_MS/);
   });
 
   it.each(['1h', '15m', '7d', '2 days'])('accepts JWT_EXPIRES_IN=%p', (value) => {

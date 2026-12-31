@@ -139,3 +139,43 @@ describe('review edge cases', () => {
     aggregate.mockRestore();
   });
 });
+
+describe('a review saved while its movie or author is deleted', () => {
+  const beforeInsert = (change: () => Promise<unknown>) => {
+    const create = Review.create.bind(Review) as any;
+    jest.spyOn(Review, 'create').mockImplementationOnce((async (input: unknown) => {
+      await change();
+      return create(input);
+    }) as any);
+  };
+  afterEach(() => jest.restoreAllMocks());
+
+  it('is not kept when the movie is gone', async () => {
+    const { actor } = await createUser();
+    const movie = await seedMovie(actor);
+    beforeInsert(() => deleteMovie(movie.id, actor));
+    await expect(seedReview(movie.id, actor, 5)).rejects.toMatchObject({ status: 404 });
+    expect(await Review.countDocuments()).toBe(0);
+  });
+
+  it('is not kept when the author is gone', async () => {
+    const owner = await createUser();
+    const author = await createUser();
+    const movie = await seedMovie(owner.actor);
+    beforeInsert(() => User.deleteOne({ _id: author.user.id }));
+    await expect(seedReview(movie.id, author.actor, 5)).rejects.toMatchObject({ status: 401 });
+    expect(await Review.countDocuments()).toBe(0);
+    expect(await stats(movie.id)).toEqual({ reviewCount: 0, averageRating: null });
+  });
+});
+
+it('finishes a movie deletion that failed half way when it is tried again', async () => {
+  const { actor } = await createUser();
+  const movie = await seedMovie(actor);
+  await seedReview(movie.id, actor, 5);
+  const spy = jest.spyOn(Review, 'deleteMany').mockRejectedValueOnce(new Error('db down'));
+  await expect(deleteMovie(movie.id, actor)).rejects.toThrow('db down');
+  spy.mockRestore();
+  await expect(deleteMovie(movie.id, actor)).rejects.toMatchObject({ status: 404 });
+  expect(await Review.countDocuments()).toBe(0);
+});

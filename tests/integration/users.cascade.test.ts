@@ -48,3 +48,15 @@ it('answers 404 to the second of two simultaneous deletions of the same user', a
   expect(failed).toHaveLength(1);
   expect(failed[0].reason).toMatchObject({ status: 404 });
 });
+
+it('finishes a deletion that failed half way when it is tried again', async () => {
+  const admin = await createUser({ role: 'admin' });
+  const target = await createUser();
+  const movie = await seedMovie(admin.actor);
+  await seedReview(movie.id, target.actor, 6);
+  const spy = jest.spyOn(Review, 'deleteMany').mockRejectedValueOnce(new Error('db down'));
+  await expect(deleteUser(admin.actor, target.user.id)).rejects.toThrow('db down');
+  spy.mockRestore();
+  await expect(deleteUser(admin.actor, target.user.id)).rejects.toMatchObject({ status: 404 });
+  expect(await getMovieById(movie.id)).toMatchObject({ reviewCount: 0, averageRating: null });
+});
