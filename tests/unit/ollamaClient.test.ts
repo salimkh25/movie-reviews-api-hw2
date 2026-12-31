@@ -62,6 +62,18 @@ describe('OllamaClient', () => {
     });
   });
 
+  it.each(['/ollama', '/ollama/'])('keeps the path of a server that runs under %s', async (path) => {
+    let url: string | undefined;
+    await fakeOllama((req, res) => {
+      url = req.url;
+      res.end(JSON.stringify(ANSWER));
+    });
+    const { port } = server!.address() as AddressInfo;
+    const client = new OllamaClient({ baseUrl: `http://127.0.0.1:${port}${path}`, model: 'm', timeoutMs: 2000 });
+    await client.chat(MESSAGES, SCHEMA);
+    expect(url).toBe('/ollama/api/chat');
+  });
+
   it('returns the content and the token counts', async () => {
     const client = await fakeOllama(reply(200, ANSWER));
     expect(await client.chat(MESSAGES, SCHEMA)).toEqual({
@@ -72,6 +84,8 @@ describe('OllamaClient', () => {
   });
 
   it.each([
+    [401, 'unauthorized'],
+    [403, 'forbidden'],
     [404, 'model "test-model" not found'],
     [429, 'too many requests'],
     [500, 'out of memory'],

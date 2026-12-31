@@ -9,7 +9,11 @@ const envSchema = z.object({
   NODE_ENV: z.string().default('development'),
   PORT: z.coerce.number().int().positive().max(65535).default(3000),
   MONGODB_URI: z.string().min(1),
-  JWT_SECRET: z.string().min(32, 'JWT_SECRET must be at least 32 characters (use a long random string)'),
+  JWT_SECRET: z
+    .string()
+    .min(32, 'JWT_SECRET must be at least 32 characters (use a long random string)')
+    // The example value is public, so anyone could sign tokens with it.
+    .refine((v) => !v.startsWith('replace-with'), 'JWT_SECRET is still the example value; run: openssl rand -hex 32'),
   // A bare number means seconds. jsonwebtoken reads a numeric *string* as milliseconds, so convert it to a number.
   JWT_EXPIRES_IN: z
     .string()
@@ -33,8 +37,11 @@ const envSchema = z.object({
   ANALYSIS_STRATEGY: z.enum(STRATEGIES).default('rules'),
   OLLAMA_URL: z.string().url().default('http://127.0.0.1:11434'),
   OLLAMA_MODEL: z.string().min(1).default('gemma4:12b'),
-  /** Generous, because the first call after a pause also loads the model into memory. */
-  LLM_TIMEOUT_MS: z.coerce.number().int().positive().default(120_000),
+  /**
+   * Generous, because the first call after a pause also loads the model into memory.
+   * At most 4 minutes: fetch gives up by itself after 5, and that would look like a server that is down.
+   */
+  LLM_TIMEOUT_MS: z.coerce.number().int().positive().max(240_000).default(120_000),
   ADMIN_USERNAME: z.string().optional(),
   ADMIN_EMAIL: z.string().optional(),
   ADMIN_PASSWORD: z.string().optional(),

@@ -9,7 +9,7 @@ import { ratingMismatch } from './ratingMismatch';
 export type Outcome = 'done' | 'failed' | 'retry' | 'stale' | 'idle';
 
 const RETRY_MINUTES = [1, 5, 30]; // the last one repeats
-const MAX_TIMEOUTS = 3;
+const MAX_TRIES = 3;
 const DEFAULT_POLL_MS = 30_000;
 
 /** Analyzes the review that has waited longest. MongoDB is the queue, so a restart loses nothing. */
@@ -43,8 +43,9 @@ export async function processNext(analyzer: ReviewAnalyzer, now = new Date()): P
 function afterFailure(previous: StoredAnalysis, err: unknown, now: Date): Partial<StoredAnalysis> {
   const errorCode = err instanceof LLMError ? err.code : 'INTERNAL';
   const attempts = previous.errorCode === errorCode ? previous.attempts + 1 : 1;
-  // A model that is down says nothing about this review, so keep trying. Otherwise the review itself is the problem.
-  const canRetry = errorCode === 'UNAVAILABLE' || (errorCode === 'TIMEOUT' && attempts < MAX_TIMEOUTS);
+  // A model that is down says nothing about this review, so keep trying. A timeout or a refused request may be about
+  // the review or about a wrong setting, so a few tries leave time to fix the setting before the queue fails.
+  const canRetry = errorCode === 'UNAVAILABLE' || (['TIMEOUT', 'REJECTED'].includes(errorCode) && attempts < MAX_TRIES);
   if (!canRetry) return { status: 'failed', errorCode, attempts };
   const minutes = RETRY_MINUTES[Math.min(attempts, RETRY_MINUTES.length) - 1];
   return { errorCode, attempts, nextAttemptAt: new Date(now.getTime() + minutes * 60_000) };

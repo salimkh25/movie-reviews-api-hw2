@@ -1,10 +1,11 @@
-import { Types } from 'mongoose';
+import mongoose, { Types } from 'mongoose';
 import type { AuthUser } from '../../types/express';
-import { conflict, forbidden, notFound } from '../../utils/AppError';
+import { conflict, forbidden, notFound, unauthorized } from '../../utils/AppError';
 import { toPaginated, type Paginated, type Pagination } from '../../utils/pagination';
 import { canModify } from '../../utils/permissions';
 // Import the Movie model, not movies.service, so the two services never import each other.
 import { Movie } from '../movies/movie.model';
+import { User } from '../users/user.model';
 import { wakeAnalysisWorker } from '../analysis/analysis.worker';
 import { ratingMismatch } from '../analysis/ratingMismatch';
 import { Review, toReviewDTO, type ReviewDoc, type ReviewDTO } from './review.model';
@@ -50,6 +51,13 @@ export async function createReview(movieId: string, input: CreateReviewInput, ac
     if ((err as { code?: number })?.code === 11000) throw conflict('You have already reviewed this movie');
     throw err;
   }
+  // Deleting a movie or a user removes it first and its reviews second, so a review saved after that cleanup is found here.
+  const [movie, user] = await Promise.all([Movie.exists({ _id: movieId }), User.exists({ _id: actor.id })]);
+  if (!movie || !user) {
+    await doc.deleteOne();
+    await recalculateMovieRating(movieId);
+    throw movie ? unauthorized('User no longer exists') : notFound('Movie not found');
+  }
   wakeAnalysisWorker();
   await recalculateMovieRating(movieId);
   return present(doc);
@@ -92,19 +100,39 @@ function queueAnalysis(doc: ReviewDoc): void {
   doc.set('analysis', { status: 'pending', revision: doc.analysis.revision + 1 });
 }
 
+const MAX_SAVE_TRIES = 5;
+
+/**
+ * Reads a review, changes it and saves it, but only if its analysis is still the one that was read.
+ * Otherwise another edit came in between, so it starts again from the new version.
+ */
+async function changeReview(id: string, change: (doc: ReviewDoc) => void, timestamps = true): Promise<ReviewDoc> {
+  for (let tries = 1; ; tries += 1) {
+    const doc = await findReviewOr404(id);
+    doc.$where = { 'analysis.revision': doc.analysis.revision };
+    change(doc);
+    try {
+      return await doc.save({ timestamps });
+    } catch (err) {
+      if (!(err instanceof mongoose.Error.DocumentNotFoundError)) throw err;
+      if (tries === MAX_SAVE_TRIES) throw conflict('The review is being changed by other requests, please try again');
+    }
+  }
+}
+
 /** Only the author may edit: an admin can remove a review but must not put words in someone's mouth. */
 export async function updateReview(id: string, patch: UpdateReviewInput, actor: AuthUser): Promise<ReviewDTO> {
-  const doc = await findReviewOr404(id);
-  if (String(doc.user) !== actor.id) throw forbidden('Only the author can edit this review');
-  doc.set(patch);
-  const { status, result } = doc.analysis;
-  if (doc.isModified('text') || (doc.isModified('rating') && status !== 'done')) {
-    queueAnalysis(doc);
-  } else if (doc.isModified('rating') && result) {
-    // The text means what it meant before, so the model isn't needed: only the comparison changes.
-    doc.set('analysis.ratingMismatch', ratingMismatch(doc.rating, result.overallSentiment));
-  }
-  await doc.save();
+  const doc = await changeReview(id, (review) => {
+    if (String(review.user) !== actor.id) throw forbidden('Only the author can edit this review');
+    review.set(patch);
+    const { status, result } = review.analysis;
+    if (review.isModified('text') || (review.isModified('rating') && status !== 'done')) {
+      queueAnalysis(review);
+    } else if (review.isModified('rating') && result) {
+      // The text means what it meant before, so the model isn't needed: only the comparison changes.
+      review.set('analysis.ratingMismatch', ratingMismatch(review.rating, result.overallSentiment));
+    }
+  });
   wakeAnalysisWorker();
   if (patch.rating !== undefined) await recalculateMovieRating(String(doc.movie));
   return present(doc);
@@ -112,9 +140,7 @@ export async function updateReview(id: string, patch: UpdateReviewInput, actor: 
 
 /** For an admin: try a failed analysis again, or redo one after the strategy was changed. */
 export async function requeueAnalysis(id: string): Promise<ReviewDTO> {
-  const doc = await findReviewOr404(id);
-  queueAnalysis(doc);
-  await doc.save({ timestamps: false });
+  const doc = await changeReview(id, queueAnalysis, false);
   wakeAnalysisWorker();
   return present(doc);
 }

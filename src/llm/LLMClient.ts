@@ -1,4 +1,4 @@
-/** UNAVAILABLE may pass by itself. REJECTED won't: the server refused the request itself, so a retry gets the same answer. */
+/** UNAVAILABLE passes by itself. REJECTED means the server refused the request: a bad request, or a wrong setting. */
 export type LLMErrorCode = 'UNAVAILABLE' | 'REJECTED' | 'TIMEOUT' | 'INVALID_RESPONSE';
 
 export class LLMError extends Error {

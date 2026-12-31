@@ -37,7 +37,8 @@ export function createApp(options: AppOptions = {}): express.Express {
 
   // Behind a reverse proxy, req.ip must come from X-Forwarded-For, or every client shares one rate-limit bucket.
   app.set('trust proxy', env.TRUST_PROXY);
-  app.use(helmet());
+  // Without upgradeInsecureRequests, or browsers would load Swagger's files over HTTPS, which this server doesn't speak.
+  app.use(helmet({ contentSecurityPolicy: { directives: { upgradeInsecureRequests: null } } }));
   app.use(cors({ origin: parseCorsOrigin(corsOrigin) }));
   // One log line per request (method, path, status, time); silent during tests.
   if (env.NODE_ENV !== 'test') app.use(morgan(env.NODE_ENV === 'production' ? 'combined' : 'dev'));

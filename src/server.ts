@@ -16,7 +16,12 @@ async function main(): Promise<void> {
   const llm = new OllamaClient({ baseUrl: env.OLLAMA_URL, model: env.OLLAMA_MODEL, timeoutMs: env.LLM_TIMEOUT_MS });
   const stopWorker = startAnalysisWorker(createAnalyzer(env.ANALYSIS_STRATEGY, llm));
 
-  const server = createApp().listen(env.PORT, () => {
+  // Express passes a failure to listen (such as a port in use) to this callback.
+  const server = createApp().listen(env.PORT, (err?: Error) => {
+    if (err) {
+      console.error('Failed to start server', err);
+      process.exit(1);
+    }
     console.log(`Movie Reviews API listening on http://localhost:${env.PORT}`);
     console.log(`Swagger UI: http://localhost:${env.PORT}/api-docs`);
     console.log(`Review analysis: ${env.ANALYSIS_STRATEGY}`);

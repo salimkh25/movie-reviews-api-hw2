@@ -4,7 +4,8 @@
  *
  *   npm run eval:judge -- --split test
  *
- * If results/human-verdicts.json exists ({ "<claim id>": true | false }), the agreement with it is printed too.
+ * If results/human-verdicts.json exists ({ "<claim id>": { claim, evidence, pass } }), the agreement
+ * with it is printed too. A verdict on a claim or quote that has changed since is skipped.
  */
 import { existsSync, readFileSync, writeFileSync } from 'fs';
 import path from 'path';
@@ -116,9 +117,17 @@ export function passRates(verdicts: JudgedClaim[]) {
   );
 }
 
-export function agreement(verdicts: JudgedClaim[], human: Record<string, boolean>) {
-  const both = verdicts.filter((v) => v.pass !== null && v.id in human);
-  const agreed = both.filter((v) => v.pass === human[v.id]).length;
+const humanVerdictsSchema = z.record(
+  z.string(),
+  z.object({ claim: z.string(), evidence: z.string(), pass: z.boolean() }),
+);
+export type HumanVerdicts = z.infer<typeof humanVerdictsSchema>;
+
+export function agreement(verdicts: JudgedClaim[], human: HumanVerdicts) {
+  const both = verdicts.filter(
+    (v) => v.pass !== null && human[v.id]?.claim === v.claim && human[v.id].evidence === v.evidence,
+  );
+  const agreed = both.filter((v) => v.pass === human[v.id].pass).length;
   return { agreed, compared: both.length, rate: both.length ? agreed / both.length : 0 };
 }
 
@@ -145,7 +154,7 @@ async function main(): Promise<void> {
   process.stderr.write('\n');
   console.table(passRates(verdicts));
   if (existsSync(HUMAN_VERDICTS)) {
-    const human = z.record(z.string(), z.boolean()).parse(JSON.parse(readFileSync(HUMAN_VERDICTS, 'utf8')));
+    const human = humanVerdictsSchema.parse(JSON.parse(readFileSync(HUMAN_VERDICTS, 'utf8')));
     console.log('Agreement with a person:', agreement(verdicts, human));
   }
   const file = path.join(RESULTS_DIR, `judge-${split}.json`);

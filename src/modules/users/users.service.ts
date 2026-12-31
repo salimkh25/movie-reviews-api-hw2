@@ -45,12 +45,12 @@ export async function deleteUser(actor: AuthUser, targetId: string): Promise<voi
  */
 export async function removeUserAndReviews(userId: string): Promise<boolean> {
   const { deletedCount } = await User.deleteOne({ _id: userId });
-  if (deletedCount === 0) return false;
+  // Also when the account is already gone, so trying again finishes a cleanup that failed half way.
   const movieIds = await Review.distinct('movie', { user: userId });
   await Review.deleteMany({ user: userId });
   // One at a time, so deleting a very active reviewer doesn't flood the database.
   for (const id of movieIds) await recalculateMovieRating(String(id));
-  return true;
+  return deletedCount > 0;
 }
 
 /**

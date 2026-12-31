@@ -1,22 +1,102 @@
 {
-  "basic/test-12/plot": true,
-  "few_shot/test-22/spoiler": false,
-  "few_shot/test-16/spoiler": true,
-  "few_shot/test-30/cinematography": true,
-  "basic/test-08/plot": true,
-  "few_shot/test-32/plot": true,
-  "few_shot/test-03/spoiler": true,
-  "steps/test-11/acting": true,
-  "few_shot/test-09/music": true,
-  "basic/test-30/music": true,
-  "basic/test-08/acting": true,
-  "steps/test-24/plot": true,
-  "steps/test-30/spoiler": true,
-  "steps/test-37/plot": true,
-  "steps/test-40/directing": true,
-  "basic/test-25/acting": true,
-  "few_shot/test-08/acting": true,
-  "steps/test-22/spoiler": true,
-  "basic/test-23/music": true,
-  "few_shot/test-31/spoiler": true
+  "basic/test-12/plot": {
+    "claim": "The review's opinion about the plot is negative.",
+    "evidence": "story is paper thin",
+    "pass": true
+  },
+  "few_shot/test-22/spoiler": {
+    "claim": "The review contains a spoiler.",
+    "evidence": "The review describes the opening scene of the film.",
+    "pass": false
+  },
+  "few_shot/test-16/spoiler": {
+    "claim": "The review contains a spoiler.",
+    "evidence": "The review reveals the identity of the murderer at the end of the story.",
+    "pass": true
+  },
+  "few_shot/test-30/cinematography": {
+    "claim": "The review's opinion about the cinematography is positive.",
+    "evidence": "camera work is dazzling",
+    "pass": true
+  },
+  "basic/test-08/plot": {
+    "claim": "The review's opinion about the plot is negative.",
+    "evidence": "it was all a dream. Truly groundbreaking writing.",
+    "pass": true
+  },
+  "few_shot/test-32/plot": {
+    "claim": "The review's opinion about the plot is positive.",
+    "evidence": "Funny, quick on its feet",
+    "pass": true
+  },
+  "few_shot/test-03/spoiler": {
+    "claim": "The review does not contain a spoiler.",
+    "evidence": "The review contains no plot details.",
+    "pass": true
+  },
+  "steps/test-11/acting": {
+    "claim": "The review's opinion about the acting is negative.",
+    "evidence": "acting was good",
+    "pass": true
+  },
+  "few_shot/test-09/music": {
+    "claim": "The review's opinion about the music is negative.",
+    "evidence": "The soundtrack, one synth note held for two hours, really ties the misery together",
+    "pass": true
+  },
+  "basic/test-30/music": {
+    "claim": "The review's opinion about the music is positive.",
+    "evidence": "The songs are still stuck in my head",
+    "pass": true
+  },
+  "basic/test-08/acting": {
+    "claim": "The review's opinion about the acting is negative.",
+    "evidence": "keeping the same facial expression for 110 minutes",
+    "pass": true
+  },
+  "steps/test-24/plot": {
+    "claim": "The review's opinion about the plot is positive.",
+    "evidence": "The story is built like a clock.",
+    "pass": true
+  },
+  "steps/test-30/spoiler": {
+    "claim": "The review does not contain a spoiler.",
+    "evidence": "The review does not contain any plot points, twists, or specific character deaths.",
+    "pass": true
+  },
+  "steps/test-37/plot": {
+    "claim": "The review's opinion about the plot is positive.",
+    "evidence": "The bank robbers are really the hostages; once you know that, every earlier scene plays differently. It's an ingenious script",
+    "pass": true
+  },
+  "steps/test-40/directing": {
+    "claim": "The review's opinion about the directing is positive.",
+    "evidence": "הבימוי רגיש",
+    "pass": true
+  },
+  "basic/test-25/acting": {
+    "claim": "The review's opinion about the acting is mixed.",
+    "evidence": "the parents are heartbreaking, the teenagers can't act.",
+    "pass": true
+  },
+  "few_shot/test-08/acting": {
+    "claim": "The review's opinion about the acting is negative.",
+    "evidence": "bravo to the lead for keeping the same facial expression for 110 minutes",
+    "pass": true
+  },
+  "steps/test-22/spoiler": {
+    "claim": "The review does not contain a spoiler.",
+    "evidence": "The review describes the opening scene of the film.",
+    "pass": true
+  },
+  "basic/test-23/music": {
+    "claim": "The review's opinion about the music is negative.",
+    "evidence": "whoever decided to put a drum solo under a funeral should be kept away from funerals.",
+    "pass": true
+  },
+  "few_shot/test-31/spoiler": {
+    "claim": "The review does not contain a spoiler.",
+    "evidence": "The review mentions that the ending betrays the story setup without revealing the specific plot point.",
+    "pass": true
+  }
 }
