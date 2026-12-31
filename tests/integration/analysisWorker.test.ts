@@ -91,6 +91,15 @@ describe('processNext', () => {
     },
   );
 
+  it('never saves the analysis of an old text when two edits overlapped and got the same revision', async () => {
+    const { review } = await pendingReview();
+    const overlappingEdit = async () => {
+      await Review.updateOne({ _id: review.id }, { text: 'The acting was awful.' });
+    };
+    expect(await processNext(fakeAnalyzer(overlappingEdit))).toBe('stale');
+    expect((await getReviewById(review.id)).analysis.status).toBe('pending');
+  });
+
   it('copes with a review deleted meanwhile', async () => {
     const { actor, review } = await pendingReview();
     expect(await processNext(fakeAnalyzer(() => deleteReview(review.id, actor)))).toBe('stale');
