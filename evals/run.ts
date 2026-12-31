@@ -11,7 +11,7 @@ import path from 'path';
 import { parseArgs } from 'util';
 import { z } from 'zod';
 import { LLMError } from '../src/llm/LLMClient';
-import { OllamaClient } from '../src/llm/OllamaClient';
+import { OllamaClient, REQUEST_SETTINGS } from '../src/llm/OllamaClient';
 import { ASPECTS, STRATEGIES, type ReviewAnalyzer, type Strategy } from '../src/modules/analysis/analysis.types';
 import { createAnalyzer } from '../src/modules/analysis/createAnalyzer';
 import { LLM_JSON_SCHEMA } from '../src/modules/analysis/llmOutput';
@@ -65,9 +65,9 @@ class AnswerCache {
   }
 }
 
-/** Changes whenever anything that affects the answer changes: the prompt, the model, the schema or the review. */
+/** Changes whenever anything that affects the answer changes: the prompt, the model, its settings, the schema or the review. */
 function cacheKey(strategy: Exclude<Strategy, 'rules'>, model: string, evalCase: EvalCase, run: number): string {
-  const input = JSON.stringify([model, buildMessages(strategy, evalCase.text), LLM_JSON_SCHEMA, run]);
+  const input = JSON.stringify([model, buildMessages(strategy, evalCase.text), LLM_JSON_SCHEMA, REQUEST_SETTINGS, run]);
   return createHash('sha256').update(input).digest('hex');
 }
 
@@ -76,8 +76,8 @@ async function answer(analyzer: ReviewAnalyzer, evalCase: EvalCase, run: number)
     const { result, meta } = await analyzer.analyze(evalCase.text);
     return { caseId: evalCase.id, run, output: result, errorCode: null, meta };
   } catch (err) {
-    // An invalid answer is a result worth measuring; a model that isn't running is not.
-    if (!(err instanceof LLMError) || err.code === 'UNAVAILABLE') throw err;
+    // An invalid answer is a result worth measuring; a model that isn't running or refuses the request is not.
+    if (!(err instanceof LLMError) || ['UNAVAILABLE', 'REJECTED'].includes(err.code)) throw err;
     return { caseId: evalCase.id, run, output: null, errorCode: err.code, meta: null };
   }
 }
@@ -141,7 +141,7 @@ function printMetrics(results: ResultsFile): void {
       'overall acc.': percent(m.overallAccuracy),
       stable: percent(m.stability),
       'p50 / p95 ms': `${m.latencyP50Ms} / ${m.latencyP95Ms}`,
-      tokens: Math.round(m.meanTokens),
+      'tokens in / out': `${Math.round(m.meanPromptTokens)} / ${Math.round(m.meanOutputTokens)}`,
     },
   ]);
   console.table(Object.fromEntries(rows));
@@ -151,7 +151,8 @@ function printMetrics(results: ResultsFile): void {
 function printMistakes(results: ResultsFile, cases: EvalCase[]): void {
   for (const c of cases) {
     const mistakes = Object.entries(results).flatMap(([name, result]) => {
-      const output = result.answers.find((a) => a.caseId === c.id)?.output;
+      const answer = result.answers.find((a) => a.caseId === c.id);
+      const output = answer?.output;
       if (!output) return [`  ${name}: no valid answer`];
       const wrong = ASPECTS.filter((a) => output.aspects[a].sentiment !== c.expected.aspects[a]).map(
         (a) => `${a}=${output.aspects[a].sentiment} (expected ${c.expected.aspects[a]})`,
@@ -160,6 +161,7 @@ function printMistakes(results: ResultsFile, cases: EvalCase[]): void {
       if (output.overallSentiment !== c.expected.overallSentiment) {
         wrong.push(`overall=${output.overallSentiment} (expected ${c.expected.overallSentiment})`);
       }
+      if (!answer.stable) wrong.push('the labels differ between runs');
       return wrong.length ? [`  ${name}: ${wrong.join(', ')}`] : [];
     });
     if (mistakes.length) console.log(`${c.id} "${c.text.slice(0, 80)}"\n${mistakes.join('\n')}`);

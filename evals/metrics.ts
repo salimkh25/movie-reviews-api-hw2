@@ -16,7 +16,10 @@ export interface CaseRun {
   meta: AnalysisMeta | null;
 }
 
-/** Rates are between 0 and 1. A failed answer counts as wrong in every quality metric. */
+/**
+ * Rates are between 0 and 1. A failed answer counts as wrong in every quality metric except quoteGroundedRate,
+ * which describes only the valid answers, so read it together with validRate.
+ */
 export interface Metrics {
   validRate: number;
   aspectAccuracy: number;
@@ -30,7 +33,9 @@ export interface Metrics {
   stability: number;
   latencyP50Ms: number;
   latencyP95Ms: number;
-  meanTokens: number;
+  /** Kept apart, because writing a token takes much longer than reading one. */
+  meanPromptTokens: number;
+  meanOutputTokens: number;
 }
 
 const ratio = (part: number, whole: number, ifEmpty = 0) => (whole === 0 ? ifEmpty : part / whole);
@@ -109,7 +114,8 @@ export function computeMetrics(cases: EvalCase[], runs: CaseRun[]): Metrics {
     ),
     latencyP50Ms: percentile(latencies, 50),
     latencyP95Ms: percentile(latencies, 95),
-    meanTokens: mean(metas.map((m) => m.promptTokens + m.outputTokens)),
+    meanPromptTokens: mean(metas.map((m) => m.promptTokens)),
+    meanOutputTokens: mean(metas.map((m) => m.outputTokens)),
   };
 }
 

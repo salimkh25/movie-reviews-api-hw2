@@ -80,7 +80,8 @@ describe('computeMetrics', () => {
       stability: 1,
       latencyP50Ms: 100,
       latencyP95Ms: 100,
-      meanTokens: 100,
+      meanPromptTokens: 80,
+      meanOutputTokens: 20,
     });
   });
 

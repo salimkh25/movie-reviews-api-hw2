@@ -16,7 +16,8 @@
       "stability": 1,
       "latencyP50Ms": 0,
       "latencyP95Ms": 0,
-      "meanTokens": 0
+      "meanPromptTokens": 0,
+      "meanOutputTokens": 0
     },
     "answers": [
       {
@@ -1398,7 +1399,8 @@
       "stability": 1,
       "latencyP50Ms": 2195,
       "latencyP95Ms": 3055,
-      "meanTokens": 526.9
+      "meanPromptTokens": 337.075,
+      "meanOutputTokens": 189.825
     },
     "answers": [
       {
@@ -2780,7 +2782,8 @@
       "stability": 1,
       "latencyP50Ms": 1678,
       "latencyP95Ms": 3197,
-      "meanTokens": 840.6416666666667
+      "meanPromptTokens": 733.075,
+      "meanOutputTokens": 107.56666666666666
     },
     "answers": [
       {
@@ -4162,7 +4165,8 @@
       "stability": 0.95,
       "latencyP50Ms": 2752,
       "latencyP95Ms": 3864,
-      "meanTokens": 608.5166666666667
+      "meanPromptTokens": 422.075,
+      "meanOutputTokens": 186.44166666666666
     },
     "answers": [
       {

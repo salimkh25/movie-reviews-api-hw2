@@ -175,7 +175,7 @@ npm run eval:judge -- --split test                    # the second model checks 
 npm run eval -- --split dev --strategy rules --gate   # fails if aspect accuracy dropped; runs in CI
 ```
 
-An interrupted eval continues where it stopped, and a changed prompt, model or review is measured again.
+An interrupted eval continues where it stopped, and a changed prompt, model, model setting or review is measured again.
 
 ### How TDD was applied
 
@@ -336,6 +336,7 @@ A Mongo duplicate-key error (11000) becomes `CONFLICT`. A Mongoose `CastError` b
 | The quote isn't in the review           | The aspect becomes `not_mentioned`                                                                          | A claim without evidence isn't shown                                                                                                                                               |
 | The answer is invalid                   | One more try that includes the error, then `failed`. An admin can start it again                            | Without the error, the same question gets the same answer                                                                                                                          |
 | The model is down                       | The review stays `pending` and is tried again after 1, 5 and then every 30 minutes                          | An outage must not lose reviews                                                                                                                                                    |
+| Ollama refuses the request (HTTP 400)   | `failed` at once; an admin can queue the review again                                                       | The same request would be refused again. A missing model (404) counts as down, because `ollama pull` fixes it                                                                      |
 | Fall back to `rules` on failure?        | No                                                                                                          | It would silently mix two levels of quality in one summary                                                                                                                         |
 | What do users see without an analysis?  | The status, and in the movie summary how many of the reviews were analyzed                                  | Missing data should be visible                                                                                                                                                     |
 | Reviews from before this feature        | Analyzed after the server starts                                                                            | No migration is needed                                                                                                                                                             |
@@ -345,6 +346,7 @@ A Mongo duplicate-key error (11000) becomes `CONFLICT`. A Mongoose `CastError` b
 
 - **One server only.** The analysis worker runs inside the server. Two servers would do some analyses twice (the result stays correct), so running several needs a lock or a separate worker.
 - **Small evaluation set.** With 40 test reviews, one review is 2.5%, so small gaps between versions prove nothing. The reviews were written with AI for this project, and real ones are messier.
+- **A quote can lose its negation.** The prompt asks for the shortest quote, so "I can't say the acting was good" may be shown as "acting was good", although the verdict is right. I found it in the test set, so I report it instead of tuning the prompt to it.
 - **The keyword analyzer reads only English.** Hebrew reviews need one of the model versions.
 - **No transactions.** Deletes and rating updates run as separate MongoDB operations, because transactions need a replica set and the assignment uses a single local MongoDB. If two reviews of the same movie are saved at exactly the same moment, its stored average can be off until the next review change.
 - **`DELETE /api/auth/me` takes a JSON body** (the password confirmation). HTTP allows a body on DELETE but gives it no defined meaning, so some proxies and clients drop it. Swagger UI, curl and supertest send it fine; a later version could move the confirmation to a header or a `POST /api/auth/me/delete`.
