@@ -76,10 +76,10 @@ const NEGATION_REACH = 3; // "not a very good" still negates "good"
 const SPOILER =
   /\b(turns out|dies|is killed|gets killed|the killer is|in the end|at the end|twist is|was dead all along|last scene|credits roll|final scene)\b/i;
 
-/** Sentences, also split at "but", which usually separates praise from criticism. */
+/** Sentences, also split at "but" and similar words, which usually separate praise from criticism. */
 function splitClauses(text: string): string[] {
   return text
-    .split(/(?<=[.!?;])\s+|\n+|,?\s+but\s+/i)
+    .split(/(?<=[.!?;])\s+|\n+|,?\s+(?:but|though|although|while)\s+/i)
     .map((clause) => clause.trim())
     .filter(Boolean);
 }

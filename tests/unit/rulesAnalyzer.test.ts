@@ -22,6 +22,11 @@ describe('rulesAnalyzer', () => {
     expect(aspects.plot).toEqual({ sentiment: 'negative', quote: 'the plot was boring' });
   });
 
+  it.each(['though', 'although', 'while'])('judges the two sides of "%s" separately', async (word) => {
+    const { aspects } = await analyze(`The acting is wooden, ${word} the soundtrack is excellent.`);
+    expect([aspects.acting.sentiment, aspects.music.sentiment]).toEqual(['negative', 'positive']);
+  });
+
   it.each(['The acting was not good.', "The acting wasn't good.", 'The acting wasn’t very good.'])(
     'understands the negation in %j',
     async (text) => {

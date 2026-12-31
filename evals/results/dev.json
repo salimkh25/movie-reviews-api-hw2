@@ -5,14 +5,14 @@
     "runs": 1,
     "metrics": {
       "validRate": 1,
-      "aspectAccuracy": 0.79,
-      "aspectMacroF1": 0.5191977691977693,
+      "aspectAccuracy": 0.81,
+      "aspectMacroF1": 0.552911269671581,
       "quoteGroundedRate": 1,
       "spoilerPrecision": 1,
       "spoilerRecall": 1,
       "spoilerF1": 1,
       "mismatchF1": 0.5,
-      "overallAccuracy": 0.55,
+      "overallAccuracy": 0.6,
       "stability": 1,
       "latencyP50Ms": 0,
       "latencyP95Ms": 1,
@@ -432,8 +432,8 @@
         "output": {
           "aspects": {
             "acting": {
-              "sentiment": "not_mentioned",
-              "quote": null
+              "sentiment": "negative",
+              "quote": "The acting is wooden"
             },
             "plot": {
               "sentiment": "not_mentioned",
@@ -448,15 +448,15 @@
               "quote": null
             },
             "music": {
-              "sentiment": "not_mentioned",
-              "quote": null
+              "sentiment": "positive",
+              "quote": "the soundtrack is excellent."
             }
           },
           "spoiler": {
             "isSpoiler": false,
             "reason": "No phrase that usually introduces a plot reveal was found."
           },
-          "overallSentiment": "neutral"
+          "overallSentiment": "mixed"
         },
         "errorCode": null,
         "stable": true
