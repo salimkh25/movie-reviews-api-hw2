@@ -1,5 +1,5 @@
 /**
- * Demo data for `npm run seed:sample`: 3 users (one admin), 8 movies and 15 reviews.
+ * Demo data for `npm run seed:sample`: 3 users (one admin), 8 movies and 20 reviews.
  * Everything goes through the services, so ratings are calculated exactly as in the API.
  * WIPES the users, movies and reviews collections first.
  */
@@ -98,6 +98,12 @@ const REVIEWS: [number, number, number, string][] = [
   [5, 2, 10, 'The best film of its year.'],
   [6, 0, 8, 'Two hours of controlled chaos.'],
   [7, 2, 8, 'Smart and genuinely unsettling.'],
+  // These show what the analysis finds: every aspect, a spoiler, a rating that contradicts its text, and Hebrew.
+  [2, 1, 8, 'Pacino and De Niro are magnetic, the city looks gorgeous at night, and the script never wastes a line.'],
+  [5, 0, 8, 'Once they find the husband hiding in the basement, it becomes another film. Superb script and acting.'],
+  [6, 1, 9, 'I wanted to love it. The plot is one long chase, the acting is wooden and I left with a headache.'],
+  [6, 2, 7, 'The camera work is stunning and the drums are thrilling, but the story is paper thin.'],
+  [7, 1, 9, 'הבימוי מדויק, המשחק מצוין והמוזיקה מלחיצה מהרגע הראשון.'],
 ];
 
 export async function seedSampleData(): Promise<{ users: number; movies: number; reviews: number }> {

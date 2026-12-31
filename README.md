@@ -28,7 +28,7 @@ Requirements: Node.js 20+ and a running MongoDB (local or Atlas). The tests don'
 npm install
 cp .env.example .env          # then set JWT_SECRET and the ADMIN_* values
 npm run seed:admin            # creates the first admin from ADMIN_* (safe to re-run)
-npm run seed:sample           # optional demo data: 3 users, 8 movies, 15 reviews (wipes those collections)
+npm run seed:sample           # optional demo data: 3 users, 8 movies, 20 reviews (wipes those collections)
 npm run dev                   # http://localhost:3000, Swagger at http://localhost:3000/api-docs
 ```
 
