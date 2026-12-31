@@ -2,7 +2,7 @@
 
 The dataset has two parts. `dev.json` (20 reviews) is used while improving keywords and prompts. `test.json` (40 reviews) is used only for the final measurement, and nothing is changed because of its results.
 
-The reviews are original texts about invented movies, drafted with AI. **A person checks every label**, and only then is `verified` set to `true`. The runner prints a warning while unverified cases remain.
+The reviews are original texts about invented movies, drafted with AI. **The author checked every label by hand** and corrected some; only then was `verified` set to `true`. The runner prints a warning if unverified cases are added.
 
 These are the same definitions the model gets in its prompt:
 
@@ -18,7 +18,7 @@ These are the same definitions the model gets in its prompt:
 What belongs to each aspect:
 
 - **acting**: performances, casting
-- **plot**: story, script, dialogue, ending
-- **directing**: the director's choices, pacing, staging
+- **plot**: story, script, dialogue, ending, and how fast or slow the story moves
+- **directing**: the director's choices, staging, and rhythm when the review credits or blames the director for it
 - **cinematography**: camera, lighting, the look of the image
 - **music**: score, songs, soundtrack
