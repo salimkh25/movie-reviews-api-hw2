@@ -10,7 +10,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } fr
 import path from 'path';
 import { parseArgs } from 'util';
 import { z } from 'zod';
-import { LLMError } from '../src/llm/LLMClient';
+import { LLMError, type LLMClient } from '../src/llm/LLMClient';
 import { OllamaClient, REQUEST_SETTINGS } from '../src/llm/OllamaClient';
 import { ASPECTS, STRATEGIES, type ReviewAnalyzer, type Strategy } from '../src/modules/analysis/analysis.types';
 import { createAnalyzer } from '../src/modules/analysis/createAnalyzer';
@@ -65,9 +65,21 @@ class AnswerCache {
   }
 }
 
-/** Changes whenever anything that affects the answer changes: the prompt, the model, its settings, the schema or the review. */
-function cacheKey(strategy: Exclude<Strategy, 'rules'>, model: string, evalCase: EvalCase, run: number): string {
-  const input = JSON.stringify([model, buildMessages(strategy, evalCase.text), LLM_JSON_SCHEMA, REQUEST_SETTINGS, run]);
+/** The code that turns a model's reply into the saved answer. */
+const PROCESSING_VERSION = ['llmAnalyzer', 'llmOutput', 'groundQuote']
+  .map((name) => readFileSync(path.join(__dirname, `../src/modules/analysis/${name}.ts`), 'utf8'))
+  .join('\n');
+
+/** Changes with anything that affects the answer: prompt, model, settings, schema, review, or how the reply is processed. */
+export function cacheKey(
+  strategy: Exclude<Strategy, 'rules'>,
+  model: string,
+  evalCase: EvalCase,
+  run: number,
+  processing = PROCESSING_VERSION,
+): string {
+  const messages = buildMessages(strategy, evalCase.text);
+  const input = JSON.stringify([model, messages, LLM_JSON_SCHEMA, REQUEST_SETTINGS, processing, run]);
   return createHash('sha256').update(input).digest('hex');
 }
 
@@ -82,12 +94,12 @@ async function answer(analyzer: ReviewAnalyzer, evalCase: EvalCase, run: number)
   }
 }
 
-async function evaluate(
+export async function evaluate(
   strategy: Strategy,
-  client: OllamaClient,
+  client: LLMClient,
   cases: EvalCase[],
   runs: number,
-  cache: AnswerCache,
+  cache: Pick<AnswerCache, 'get' | 'set'>,
 ): Promise<StrategyResult> {
   const analyzer = createAnalyzer(strategy, client);
   const results: CaseRun[] = [];
@@ -101,7 +113,8 @@ async function evaluate(
       let result = cache.get(key);
       if (!result) {
         result = await answer(analyzer, evalCase, run);
-        cache.set(key, result);
+        // A timeout is about how busy the computer was, so the next eval asks again.
+        if (result.errorCode !== 'TIMEOUT') cache.set(key, result);
       }
       results.push({ ...result, caseId: evalCase.id, run });
       process.stderr.write(`\r${strategy}: ${results.length}/${cases.length * runs} `);

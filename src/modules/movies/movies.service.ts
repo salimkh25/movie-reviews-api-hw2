@@ -39,7 +39,11 @@ export async function updateMovie(id: string, patch: UpdateMovieInput, actor: Au
 }
 
 export async function deleteMovie(id: string, actor: AuthUser): Promise<void> {
-  const doc = await findMovieOr404(id);
+  const doc = await Movie.findById(id);
+  if (!doc) {
+    await deleteReviewsByMovie(id); // left over if an earlier deletion failed half way
+    throw notFound('Movie not found');
+  }
   if (!canModify(actor, doc.createdBy)) throw forbidden('Only the creator or an admin can delete this movie');
   await doc.deleteOne();
   await deleteReviewsByMovie(id);

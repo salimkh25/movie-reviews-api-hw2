@@ -29,8 +29,8 @@ Requirements: Node.js 20+ and a running MongoDB (local or Atlas). The tests don'
 ```bash
 npm install
 cp .env.example .env          # then set JWT_SECRET and the ADMIN_* values
-npm run seed:admin            # creates the first admin from ADMIN_* (safe to re-run)
-npm run seed:sample           # optional demo data: 3 users, 8 movies, 20 reviews (wipes those collections)
+npm run seed:sample           # optional demo data: 3 users, 8 movies, 20 reviews (deletes all existing users, movies and reviews)
+npm run seed:admin            # creates the first admin from ADMIN_* (safe to re-run; run it after seed:sample)
 npm run dev                   # http://localhost:3000, Swagger at http://localhost:3000/api-docs
 ```
 
@@ -78,7 +78,7 @@ The server checks these at startup and refuses to start with a clear message if 
 | `ANALYSIS_STRATEGY`                               | `rules`                  | How reviews are analyzed: `rules`, `basic`, `few_shot` or `steps`                                                                                      |
 | `OLLAMA_URL`                                      | `http://127.0.0.1:11434` | Address of the Ollama server                                                                                                                           |
 | `OLLAMA_MODEL`                                    | `gemma4:12b`             | Model that analyzes the reviews                                                                                                                        |
-| `LLM_TIMEOUT_MS`                                  | `120000`                 | Longest wait for one model answer                                                                                                                      |
+| `LLM_TIMEOUT_MS`                                  | `120000`                 | Longest wait for one model answer, at most `240000`                                                                                                    |
 | `ADMIN_USERNAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` | —                        | Used only by `seed:admin`                                                                                                                              |
 
 ## API overview
@@ -175,7 +175,7 @@ npm run eval:judge -- --split test                    # the second model checks 
 npm run eval -- --split dev --strategy rules --gate   # fails if aspect accuracy dropped; runs in CI
 ```
 
-An interrupted eval continues where it stopped, and a changed prompt, model, model setting or review is measured again.
+An interrupted eval continues where it stopped, and a changed prompt, model, model setting, review or answer-processing code is measured again.
 
 ### How TDD was applied
 
@@ -336,7 +336,7 @@ A Mongo duplicate-key error (11000) becomes `CONFLICT`. A Mongoose `CastError` b
 | The quote isn't in the review           | The aspect becomes `not_mentioned`                                                                          | A claim without evidence isn't shown                                                                                                                                               |
 | The answer is invalid                   | One more try that includes the error, then `failed`. An admin can start it again                            | Without the error, the same question gets the same answer                                                                                                                          |
 | The model is down                       | The review stays `pending` and is tried again after 1, 5 and then every 30 minutes                          | An outage must not lose reviews                                                                                                                                                    |
-| Ollama refuses the request (HTTP 400)   | `failed` at once; an admin can queue the review again                                                       | The same request would be refused again. A missing model (404) counts as down, because `ollama pull` fixes it                                                                      |
+| Ollama refuses the request (HTTP 400)   | Three tries (after 1 and 5 minutes), then `failed`; an admin can queue the review again                     | It may be a wrong setting, and one mistake must not fail the whole queue at once. No access (401, 403) or a missing model (404) counts as down                                     |
 | Fall back to `rules` on failure?        | No                                                                                                          | It would silently mix two levels of quality in one summary                                                                                                                         |
 | What do users see without an analysis?  | The status, and in the movie summary how many of the reviews were analyzed                                  | Missing data should be visible                                                                                                                                                     |
 | Reviews from before this feature        | Analyzed after the server starts                                                                            | No migration is needed                                                                                                                                                             |

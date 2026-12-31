@@ -27,8 +27,9 @@ export const REQUEST_SETTINGS = {
   },
 };
 
-// 404 means the model isn't pulled yet, so it can pass by itself, like 408 and 429.
-const isRejected = (status: number) => status >= 400 && status < 500 && ![404, 408, 429].includes(status);
+// These say nothing about the request itself: no access (401, 403), a model that isn't pulled yet (404), or a busy server.
+const NOT_ABOUT_THE_REQUEST = [401, 403, 404, 408, 429];
+const isRejected = (status: number) => status >= 400 && status < 500 && !NOT_ABOUT_THE_REQUEST.includes(status);
 
 export class OllamaClient implements LLMClient {
   readonly model: string;
@@ -73,7 +74,7 @@ export class OllamaClient implements LLMClient {
   private async post(payload: unknown): Promise<{ status: number; body: string }> {
     const { baseUrl, timeoutMs } = this.options;
     try {
-      const res = await fetch(new URL('/api/chat', baseUrl), {
+      const res = await fetch(`${baseUrl.replace(/\/+$/, '')}/api/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),

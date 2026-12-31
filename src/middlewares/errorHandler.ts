@@ -2,10 +2,11 @@ import { env } from '../config/env';
 import type { ErrorRequestHandler } from 'express';
 import mongoose from 'mongoose';
 import { ZodError } from 'zod';
-import { AppError } from '../utils/AppError';
+import { AppError, notFound } from '../utils/AppError';
 
 /** The fields we read from errors thrown by Mongo, body-parser and friends. */
 interface ErrorLike {
+  name?: string;
   code?: unknown;
   keyValue?: Record<string, unknown>;
   keyPattern?: Record<string, unknown>;
@@ -26,7 +27,10 @@ function toAppError(err: unknown): AppError {
     const details = Object.values(err.errors).map((e) => ({ path: e.path, message: e.message }));
     return new AppError(400, 'VALIDATION_ERROR', 'Request validation failed', details);
   }
+  // The document was deleted between reading and saving it.
+  if (err instanceof mongoose.Error.DocumentNotFoundError) return notFound();
   const e = (err ?? {}) as ErrorLike;
+  if (e.name === 'URIError') return new AppError(400, 'VALIDATION_ERROR', 'Malformed URL');
   if (e.code === 11000) {
     const field = Object.keys(e.keyValue ?? e.keyPattern ?? {}).join(', ') || 'value';
     return new AppError(409, 'CONFLICT', `A record with this ${field} already exists`);
