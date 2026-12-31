@@ -1,3 +1,4 @@
+/** UNAVAILABLE may pass by itself. REJECTED won't: the server refused the request itself, so a retry gets the same answer. */
 export type LLMErrorCode = 'UNAVAILABLE' | 'REJECTED' | 'TIMEOUT' | 'INVALID_RESPONSE';
 
 export class LLMError extends Error {

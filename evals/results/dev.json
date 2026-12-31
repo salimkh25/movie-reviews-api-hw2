@@ -16,7 +16,8 @@
       "stability": 1,
       "latencyP50Ms": 0,
       "latencyP95Ms": 1,
-      "meanTokens": 0
+      "meanPromptTokens": 0,
+      "meanOutputTokens": 0
     },
     "answers": [
       {
@@ -718,7 +719,8 @@
       "stability": 1,
       "latencyP50Ms": 2064,
       "latencyP95Ms": 2465,
-      "meanTokens": 504.8
+      "meanPromptTokens": 325.95,
+      "meanOutputTokens": 178.85
     },
     "answers": [
       {
@@ -1420,7 +1422,8 @@
       "stability": 1,
       "latencyP50Ms": 1436,
       "latencyP95Ms": 2321,
-      "meanTokens": 820.7
+      "meanPromptTokens": 721.95,
+      "meanOutputTokens": 98.75
     },
     "answers": [
       {
@@ -2122,7 +2125,8 @@
       "stability": 1,
       "latencyP50Ms": 2200,
       "latencyP95Ms": 2906,
-      "meanTokens": 573.6
+      "meanPromptTokens": 410.95,
+      "meanOutputTokens": 162.65
     },
     "answers": [
       {
@@ -2813,8 +2817,8 @@
     "runs": 1,
     "metrics": {
       "validRate": 1,
-      "aspectAccuracy": 0.99,
-      "aspectMacroF1": 0.9861868411486733,
+      "aspectAccuracy": 1,
+      "aspectMacroF1": 1,
       "quoteGroundedRate": 1,
       "spoilerPrecision": 1,
       "spoilerRecall": 1,
@@ -2822,9 +2826,10 @@
       "mismatchF1": 1,
       "overallAccuracy": 1,
       "stability": 1,
-      "latencyP50Ms": 2345,
-      "latencyP95Ms": 2860,
-      "meanTokens": 458.65
+      "latencyP50Ms": 2373,
+      "latencyP95Ms": 2743,
+      "meanPromptTokens": 325.2,
+      "meanOutputTokens": 203.7
     },
     "answers": [
       {
@@ -2854,7 +2859,7 @@
           },
           "spoiler": {
             "isSpoiler": false,
-            "reason": "The review contains no plot details, character deaths, or narrative twists."
+            "reason": "The review contains no plot details, character names, or specific events that would reveal the story's outcome."
           },
           "overallSentiment": "positive"
         },
@@ -2888,7 +2893,7 @@
           },
           "spoiler": {
             "isSpoiler": false,
-            "reason": "The review criticizes the quality of the screenplay and acting style but does not reveal specific plot events, twists, or character deaths."
+            "reason": "The review criticizes the quality of the script and acting style but does not reveal specific plot events, twists, or character deaths."
           },
           "overallSentiment": "negative"
         },
@@ -2922,7 +2927,7 @@
           },
           "spoiler": {
             "isSpoiler": false,
-            "reason": "The review discusses general artistic elements like the score and use of silence without revealing specific plot events, twists, or character deaths."
+            "reason": "The review discusses general artistic choices (score and use of silence) without revealing specific plot events, twists, or character deaths."
           },
           "overallSentiment": "positive"
         },
@@ -2947,16 +2952,16 @@
             },
             "cinematography": {
               "sentiment": "negative",
-              "quote": "The music never stops and the image is always murky."
+              "quote": "the image is always murky"
             },
             "music": {
               "sentiment": "negative",
-              "quote": "Ugly to look at, painful to listen to. The music never stops"
+              "quote": "The music never stops"
             }
           },
           "spoiler": {
             "isSpoiler": false,
-            "reason": "The review contains no plot details, character names, or specific events; it only offers general aesthetic and auditory criticism."
+            "reason": "The review contains no plot details, character names, or events that would reveal the story's outcome."
           },
           "overallSentiment": "negative"
         },
@@ -2969,11 +2974,11 @@
           "aspects": {
             "acting": {
               "sentiment": "positive",
-              "quote": "The cast holds it together"
+              "quote": "The cast holds it together."
             },
             "plot": {
               "sentiment": "mixed",
-              "quote": "Strong start, weak finish: the story runs out of ideas in the last half hour"
+              "quote": "Strong start, weak finish: the story runs out of ideas in the last half hour."
             },
             "directing": {
               "sentiment": "not_mentioned",
@@ -3024,7 +3029,7 @@
           },
           "spoiler": {
             "isSpoiler": false,
-            "reason": "The review expresses dissatisfaction with the pacing and direction but does not reveal any specific plot events, twists, or character deaths."
+            "reason": "The review mentions the duration of the film but does not reveal any specific plot events, twists, or character deaths."
           },
           "overallSentiment": "negative"
         },
@@ -3058,7 +3063,7 @@
           },
           "spoiler": {
             "isSpoiler": false,
-            "reason": "The review contains no plot details, character deaths, or narrative twists."
+            "reason": "The review contains no plot details, twists, or character deaths."
           },
           "overallSentiment": "positive"
         },
@@ -3092,7 +3097,7 @@
           },
           "spoiler": {
             "isSpoiler": true,
-            "reason": "The review explicitly reveals that the nanny is a ghost and states when this information is disclosed."
+            "reason": "The review explicitly reveals the identity of the nanny as a ghost and states when this information is disclosed."
           },
           "overallSentiment": "positive"
         },
@@ -3126,7 +3131,7 @@
           },
           "spoiler": {
             "isSpoiler": true,
-            "reason": "The review explicitly describes a major character death (brother being shot) and the immediate conclusion of the film."
+            "reason": "The review explicitly describes a major character death (brother shooting brother) and the immediate ending of the film."
           },
           "overallSentiment": "negative"
         },
@@ -3143,7 +3148,7 @@
             },
             "plot": {
               "sentiment": "positive",
-              "quote": "An astronomer picks up a signal on her late husband's old radio. It's a gentle, touching story."
+              "quote": "An astronomer picks up a signal on her late husband's old radio."
             },
             "directing": {
               "sentiment": "not_mentioned",
@@ -3160,7 +3165,7 @@
           },
           "spoiler": {
             "isSpoiler": false,
-            "reason": "The review describes the premise of the story without revealing any specific plot events, twists, or endings."
+            "reason": "The review only mentions the premise of the story without revealing any specific plot events, twists, or endings."
           },
           "overallSentiment": "positive"
         },
@@ -3173,7 +3178,7 @@
           "aspects": {
             "acting": {
               "sentiment": "negative",
-              "quote": "can't act"
+              "quote": "another hero who can't act"
             },
             "plot": {
               "sentiment": "not_mentioned",
@@ -3194,7 +3199,7 @@
           },
           "spoiler": {
             "isSpoiler": false,
-            "reason": "The review criticizes acting and cinematography but does not reveal any specific plot events, twists, or deaths."
+            "reason": "The review criticizes acting and camera work but does not reveal any specific plot events, twists, or deaths."
           },
           "overallSentiment": "negative"
         },
@@ -3228,7 +3233,7 @@
           },
           "spoiler": {
             "isSpoiler": false,
-            "reason": "The review discusses general quality and tone without revealing specific plot events, twists, or character fates."
+            "reason": "The review mentions general qualities of the plot and cinematography without revealing specific events, twists, or outcomes."
           },
           "overallSentiment": "positive"
         },
@@ -3262,7 +3267,7 @@
           },
           "spoiler": {
             "isSpoiler": false,
-            "reason": "The review contains no plot details, character deaths, or narrative twists."
+            "reason": "The review contains no plot details, twists, or character deaths."
           },
           "overallSentiment": "mixed"
         },
@@ -3296,7 +3301,7 @@
           },
           "spoiler": {
             "isSpoiler": false,
-            "reason": "The review praises the tension and acting without revealing any specific plot events, twists, or deaths."
+            "reason": "The review praises the plot's engagement but does not reveal any specific events, twists, or endings."
           },
           "overallSentiment": "positive"
         },
@@ -3312,8 +3317,8 @@
               "quote": null
             },
             "plot": {
-              "sentiment": "not_mentioned",
-              "quote": null
+              "sentiment": "negative",
+              "quote": "הקצב איטי מדי"
             },
             "directing": {
               "sentiment": "negative",
@@ -3330,7 +3335,7 @@
           },
           "spoiler": {
             "isSpoiler": false,
-            "reason": "The review discusses the style and pacing of the film without revealing any specific plot events, twists, or character deaths."
+            "reason": "The review mentions the pacing is too slow but does not reveal any specific plot events, twists, or deaths."
           },
           "overallSentiment": "mixed"
         },
@@ -3364,7 +3369,7 @@
           },
           "spoiler": {
             "isSpoiler": false,
-            "reason": "The review contains no plot details, only an expression of excitement."
+            "reason": "The review contains no plot details, only an expression of emotion."
           },
           "overallSentiment": "positive"
         },
@@ -3398,7 +3403,7 @@
           },
           "spoiler": {
             "isSpoiler": false,
-            "reason": "The review only mentions runtime, rating, and viewing context without revealing any plot events, twists, or deaths."
+            "reason": "The review only mentions runtime and rating, revealing no plot events."
           },
           "overallSentiment": "neutral"
         },
@@ -3432,7 +3437,7 @@
           },
           "spoiler": {
             "isSpoiler": false,
-            "reason": "The review mentions character traits and performance quality but does not reveal specific plot events, twists, or the ending."
+            "reason": "The review mentions character traits and directorial style but does not reveal specific plot events, twists, or the ending."
           },
           "overallSentiment": "mixed"
         },
@@ -3466,7 +3471,7 @@
           },
           "spoiler": {
             "isSpoiler": false,
-            "reason": "The review discusses general quality and style without revealing specific plot events, twists, or character deaths."
+            "reason": "The review discusses general quality and style without revealing specific plot events, twists, or character fates."
           },
           "overallSentiment": "mixed"
         },
@@ -3500,7 +3505,7 @@
           },
           "spoiler": {
             "isSpoiler": false,
-            "reason": "The review discusses the setup, script quality, and atmosphere without revealing specific plot events, twists, or character deaths."
+            "reason": "The review discusses the setup, pacing issues, and general atmosphere without revealing specific plot twists, deaths, or the ending."
           },
           "overallSentiment": "positive"
         },
@@ -3526,7 +3531,8 @@
       "stability": 1,
       "latencyP50Ms": 2378,
       "latencyP95Ms": 2941,
-      "meanTokens": 624.2
+      "meanPromptTokens": 414.2,
+      "meanOutputTokens": 210
     },
     "answers": [
       {

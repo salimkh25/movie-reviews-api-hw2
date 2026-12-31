@@ -14,14 +14,21 @@ interface OllamaReply {
   error?: string;
 }
 
-const OPTIONS = {
-  temperature: 0,
-  seed: 42,
-  // Ollama silently drops the start of a longer prompt (our instructions), so the size is set explicitly.
-  // The longest review (2000 characters) plus the few-shot prompt fits well inside.
-  num_ctx: 8192,
-  num_predict: 1024,
+/** Everything besides the messages and the schema that affects the answer. The eval cache depends on it. */
+export const REQUEST_SETTINGS = {
+  think: false,
+  options: {
+    temperature: 0,
+    seed: 42,
+    // Ollama silently drops the start of a longer prompt (our instructions), so the size is set explicitly.
+    // The longest review (2000 characters) plus the few-shot prompt fits well inside.
+    num_ctx: 8192,
+    num_predict: 1024,
+  },
 };
+
+// 404 means the model isn't pulled yet, so it can pass by itself, like 408 and 429.
+const isRejected = (status: number) => status >= 400 && status < 500 && ![404, 408, 429].includes(status);
 
 export class OllamaClient implements LLMClient {
   readonly model: string;
@@ -36,9 +43,8 @@ export class OllamaClient implements LLMClient {
       messages,
       format: jsonSchema,
       stream: false,
-      think: false,
       keep_alive: '10m',
-      options: OPTIONS,
+      ...REQUEST_SETTINGS,
     });
 
     let reply: OllamaReply | null;
@@ -47,7 +53,10 @@ export class OllamaClient implements LLMClient {
     } catch {
       reply = null;
     }
-    if (status !== 200) throw new LLMError('UNAVAILABLE', `Ollama answered ${status}: ${reply?.error ?? body}`);
+    if (status !== 200) {
+      const code = isRejected(status) ? 'REJECTED' : 'UNAVAILABLE';
+      throw new LLMError(code, `Ollama answered ${status}: ${reply?.error ?? body}`);
+    }
     if (typeof reply?.message?.content !== 'string') {
       throw new LLMError('INVALID_RESPONSE', 'Ollama sent a reply without a message');
     }

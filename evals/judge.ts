@@ -96,7 +96,7 @@ export async function judgeAll(
     try {
       judged.push({ ...claim, ...(await judgeItem(client, claim)) });
     } catch (err) {
-      if (!(err instanceof LLMError) || err.code === 'UNAVAILABLE') throw err;
+      if (!(err instanceof LLMError) || ['UNAVAILABLE', 'REJECTED'].includes(err.code)) throw err;
       judged.push({ ...claim, pass: null, reasoning: err.message });
     }
     onProgress(judged.length);
